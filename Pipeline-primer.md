@@ -32,6 +32,12 @@ The advantages are as follows:
 Note that with this modular set up there is no reason that a module would have to be written in a particular language.  However, if you do decide to use python for your module, I have written some infrastructure that will greatly facilitate things.
 
 # Tips and Nuances
+
+### Dependancies
+This code depends on the Kiyo's
+personal utilities package: kiyopy (available from github, user: kiyo-masui) as
+well as several external packages: scipy, numpy, ephem, pyfits.
+
 Note that for the paths to the different packages in the subdirectories to work
 out, the python interpreter should be invoked from this directory. i.e.:
 
@@ -51,7 +57,7 @@ pass the test suit (python test_*).  Also please be conscious of backward
 compatibility.
 
 
-Environment Variables:
+### Environment Variables:
 
 Environment variable are used in the input files so that the same input file
 can be used on different systems (and by different users) without changing the
