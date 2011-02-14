@@ -31,6 +31,46 @@ The advantages are as follows:
 
 Note that with this modular set up there is no reason that a module would have to be written in a particular language.  However, if you do decide to use python for your module, I have written some infrastructure that will greatly facilitate things.
 
+# Tips and Nuances
+Note that for the paths to the different packages in the subdirectories to work
+out, the python interpreter should be invoked from this directory. i.e.:
+
+python core/test_data_block.py
+
+not :
+
+cd core
+
+python test_data_block.py
+
+This will make a difference for code that depends on code in a different
+directory.
+
+Ideally, any code pushed back to the github repository should be tested and
+pass the test suit (python test_*).  Also please be conscious of backward
+compatibility.
+
+
+Environment Variables:
+
+Environment variable are used in the input files so that the same input file
+can be used on different systems (and by different users) without changing the
+input file (pain in the ass if this input file is versioned!).  Currently I am
+using two environment variables which any user should set in their .bashrc or
+.tcshrc.
+
+* $GBT10B_DATA - Points to raw GBT data. Must be readable but doesn't have to be
+writable.
+* $GBT10B_OUT - Points to the directory where outputs and intermediate files are
+stored.  The programs will build subdirectories in this one.  Must be writable.
+
+In addition your $PYTHONPATH variable MUST
+begin with a ':'.  The ':' is like adding a blank string
+to your python path and tells the interpreter that the current working
+directory is to be added to the path.
+
+
+
 
 
 
