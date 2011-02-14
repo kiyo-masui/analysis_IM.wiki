@@ -39,7 +39,7 @@ personal utilities package: kiyopy (available from github, user: kiyo-masui) as
 well as several external packages: scipy, numpy, ephem, pyfits.
 
 Note that for the paths to the different packages in the subdirectories to work
-out, the python interpreter should be invoked from this directory. i.e.:
+out, the python interpreter should be invoked from the python_km directory. i.e.:
 
 python core/test_data_block.py
 
@@ -55,7 +55,6 @@ directory.
 Ideally, any code pushed back to the github repository should be tested and
 pass the test suit (python test_*).  Also please be conscious of backward
 compatibility.
-
 
 ### Environment Variables:
 
