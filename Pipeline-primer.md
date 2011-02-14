@@ -10,19 +10,27 @@ For example: lets say we have a steps on the pipeline, one that applies some fil
 * raw gbt fits data -> flags bad data -> fits data -> filter -> fits data -> map making
 
 Then, without changing any code, we also want to be able to do the following:
-*raw gbt fits data -> filter -> fits data -> map making
+
+* raw gbt fits data -> filter -> fits data -> map making
+
 or:
-*raw gbt fits data -> flags bad data -> fits data -> map making
+
+* raw gbt fits data -> flags bad data -> fits data -> map making
+
 or even:
-*raw gbt fits data -> map making
+
+* raw gbt fits data -> map making
 
 The advantages are as follows:
-*  Can add and remove modules at will to see what effect they have.
-*  Can replace modules, make better ones and compare results trivially.
-*  Can write modules without understanding or breaking the other ones.
-*  Can independently test modules.
-*  Don't have to wait for a monolithic code to be written before we start testing and evaluating algorithms.
+
+* Can add and remove modules at will to see what effect they have.
+* Can replace modules, make better ones and compare results trivially.
+* Can write modules without understanding or breaking the other ones.
+* Can independently test modules.
+* Don't have to wait for a monolithic code to be written before we start testing and evaluating algorithms.
 
 Note that with this modular set up there is no reason that a module would have to be written in a particular language.  However, if you do decide to use python for your module, I have written some infrastructure that will greatly facilitate things.
+
+
 
 
