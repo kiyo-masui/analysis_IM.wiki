@@ -22,6 +22,7 @@ ssh git@github.com
 # Check out a copy of the code
 git clone git@github.com:kiyo-masui/analysis_IM.git
 ```
+
 If you want repository write permissions, you need to contact kiyo with your git user name.
 
 If you do not have a git hub accout:
