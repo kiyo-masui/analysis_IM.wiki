@@ -1,0 +1,110 @@
+# Quick Start Guide
+
+### Dependancies
+Make sure you have all the dependencies listed below.  On the CITA machine chime, you can resolve all dependencies by pointing to my python libraries.  Type (for a bash shell, in 'csh export XXX=stuff' -> 'setenv XXX stuff'):
+
+```bash
+module load gcc python
+export PYTHONPATH=":/cita/h/home-3/kiyo/programs/python/lib:/cita/h/home-3/kiyo/programs/python/lib/python2.6/site-packages:$PYTHONPATH"
+```
+Add these lines to your .bachrc or .tcshrc.
+
+### Getting the code
+Now check out the code.  Note that these instructions can be adapted to get the kiyopy library if you are not pointing to my installation; check out the library and add it to your PYTHONPATH.  If you want to eventually have write privileges to the code repository you will need a github account with an ssh key set up.  I provide two sets of instructions, the first if you have a git hub account working (recommended), the second if you don't.  It isn't hard to change a repository without write permissions to one that does after the fact.
+
+If you a github account set up:
+
+```bash
+# Check that you have access to github
+ssh git@github.com
+# Check out a copy of the code
+git clone git@github.com:kiyo-masui/analysis_IM.git
+```
+If you want repository write permissions, you need to contact kiyo with your git user name.
+
+If you do not have a git hub accout:
+
+```bash
+git clone git://github.com/kiyo-masui/analysis_IM.git
+```
+
+### Compile Aravind's rfi code (optional)
+
+If you need the rfi flagger code:
+```bash
+cd analysis_IM/an
+swig -python rfi.i
+python setup.py build_ext --inplace
+cd ../..
+```
+
+
+### Making sure it all works
+
+To make sure it all works, try some of the unit tests:
+
+```bash
+cd analysis_IM/python_km
+python core/test_data_block.py
+python core/test_algebra.py
+python core/test_fitsGBT.py
+python map/test_tools.py
+python pipeline/test_manager.py
+```
+
+### Finishing
+To finish up, you will probably want set up the appropriate environment variables to point to the data.  See the text on the topic below.
+
+# Tips and Nuances
+
+## Dependancies
+This code depends on the Kiyo's
+personal utilities package: kiyopy (available from github, user: kiyo-masui) as
+well as several external packages: scipy, numpy, ephem, pyfits.  Also, parts of the code require python > 2.6 and numpy > 1.3/scipy 0.7 (however there are features in the numpy 1.5/scipy 0.8 that I would eventually like to exploit, so if you have the option, download these).
+
+Note that for the paths to the different packages in the subdirectories to work
+out, the python interpreter should be invoked from the python_km directory. i.e.:
+
+python core/test_data_block.py
+
+not :
+
+cd core
+
+python test_data_block.py
+
+This will make a difference for code that depends on code in a different
+directory.
+
+Ideally, any code pushed back to the github repository should be tested and
+pass the test suit (python test_*).  Also please be conscious of backward
+compatibility.
+
+## Environment Variables:
+
+Environment variable are used in the input files so that the same input file
+can be used on different systems (and by different users) without changing the
+input file (pain in the ass if this input file is versioned!).  Currently I am
+using two environment variables which any user should set in their .bashrc or
+.tcshrc.
+
+* $GBT10B_DATA - Points to raw GBT data. Must be readable but doesn't have to be
+writable.  On the CITA chime machine this can be found in '/mnt/raid-cita/tchang/wiggleZ/GBT10B_036/'
+* $GBT10B_OUT - Points to the directory where outputs and intermediate files are
+stored.  The programs will build subdirectories in this one.  Must be writable.
+
+In addition your $PYTHONPATH variable MUST
+begin with a ':'.  The ':' is like adding a blank string
+to your python path and tells the interpreter that the current working
+directory is to be added to the path.
+
+## Compiling
+Aravind's RFI code needs to be complied.
+
+```bash
+cd analysis_IM/an
+swig -python rfi.i
+python setup.py build_ext --inplace
+```
+
+Nothing else needs to be compiled at this time.
