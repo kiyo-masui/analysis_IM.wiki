@@ -1,3 +1,5 @@
+# Setting up and getting started
+
 # Quick Start Guide
 
 ### Dependancies
@@ -105,3 +107,15 @@ python setup.py build_ext --inplace
 ```
 
 Nothing else needs to be compiled at this time.
+
+
+# Navigation
+[[Pipeline Primer]] Contents
+
+[[Time Stream Data Format]]
+
+[[Map Data Format]]
+
+[[Pipeline and Stages]]
+
+[[Setting Up and Getting Started]]
