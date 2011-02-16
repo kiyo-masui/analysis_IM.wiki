@@ -12,6 +12,9 @@ The data analysis is meant to be modular, divided into stages.  Each stage (whet
 
 [[Setting Up and Getting Started]]
 
+# Unit tests as Examples
+
+If you need an example of how a particular module, function, or class should be used, look no further than the unit tests.  Almost every module has a corresponding testing module with the same name except for the prefix 'test_'.  You can use this as an example of how a particular class or function should be used.  Note that you may want to familiarize yourself with python's built in unittest module.
 
 # Contact
 
