@@ -1,3 +1,4 @@
+
 # Pipeline stages
 
 We have already seen that we want to divide our pipeline up into independent stages.  To simplify the stitching of many stages together, the module pipeline.manager exists.  It allows you to build a complete pipeline made of many independent stages and have all the input parameters for all the stages in the same file.  Dropping stages in and out of the pipeline is easy.  This comes with a catch though, all stages must conform to a particular format to be executed by the pipeline manager (I actually think this is an advantage, since everyone will be writing similar looking code).  The particulars should in the module documentation for pipeline.manager (once I write it) but I will summarize it here.
