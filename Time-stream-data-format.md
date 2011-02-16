@@ -42,7 +42,7 @@ There frequency of each channel is not stored in the fits file, only the informa
 
 Finally DataBlock has a history attribute (also implemented as a python dictionary) that keeps a complete history of the data, including every time it has been read, written or modified.  Every time you do something to the data, you should update it using the DataBlock.add_history method.  You can inspect the history with the DataBlock.print_history method.
 
-### core.fitGBT
+### core.fitsGBT
 The next module you have to worry about is core.fitsGBT which allows you to read and write DataBlocks from and to fits files.  The module doc strings should be relatively self explanatory so I won't go into details.
 
 ### time_stream.base_single
