@@ -1,0 +1,9 @@
+# Pipeline stages
+
+We have already seen that we want to divide our pipeline up into independent stages.  To simplify the stitching of many stages together, the module pipeline.manager exists.  It allows you to build a complete pipeline made of many independent stages and have all the input parameters for all the stages in the same file.  Dropping stages in and out of the pipeline is easy.  This comes with a catch though, all stages must conform to a particular format to be executed by the pipeline manager (I actually think this is an advantage, since everyone will be writing similar looking code).  The particulars should in the module documentation for pipeline.manager (once I write it) but I will summarize it here.
+
+* A pipeline stage must be a class.
+* A pipeline stage must read all of its input parameters (including the list of files to process, output directory, any stage dependant configuration, etc.) using the kiyopy.parse_ini module.  No parameters passed on the command line, and obviously avoid hard coding any settings that will frequently change.
+* A stage's input parameter names must all start with 2 letters unique to that stage followed by an underscore.  Use parse_ini's prefix functionality for this.
+* The stage's __init__ method should accept three parameters: A file name or dictionary filled with the input parameters for the stage (which is then passed along to parse_ini), the number of processors to use nprocessors (default 1.  accept this parameter even if you have not yet threaded you stage.), and a feedback level parameter telling the module how much noise to make (default 2, range 0-10).
+* The stage must have a method named execute() that causes the entire analysis for that stage to be performed.
