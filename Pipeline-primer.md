@@ -115,6 +115,9 @@ python map/test_tools.py
 python pipeline/test_manager.py
 ```
 
+### Finishing
+To finish up, you will probably want set up the appropriate environment variables to point to the data.  See the text on the topic below.
+
 # Tips and Nuances
 
 ## Dependancies
@@ -149,7 +152,7 @@ using two environment variables which any user should set in their .bashrc or
 .tcshrc.
 
 * $GBT10B_DATA - Points to raw GBT data. Must be readable but doesn't have to be
-writable.
+writable.  On the CITA chime machine this can be found in '/mnt/raid-cita/tchang/wiggleZ/GBT10B_036/'
 * $GBT10B_OUT - Points to the directory where outputs and intermediate files are
 stored.  The programs will build subdirectories in this one.  Must be writable.
 
