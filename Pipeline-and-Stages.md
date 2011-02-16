@@ -7,3 +7,6 @@ We have already seen that we want to divide our pipeline up into independent sta
 * A stage's input parameter names must all start with 2 letters unique to that stage followed by an underscore.  Use parse_ini's prefix functionality for this.
 * The stage's ```__init__``` method should accept three parameters: A file name or dictionary filled with the input parameters for the stage (which is then passed along to parse_ini), the number of processors to use nprocessors (default 1.  accept this parameter even if you have not yet threaded you stage.), and a feedback level parameter telling the module how much noise to make (default 2, range 0-10).
 * The stage must have a method named execute() that causes the entire analysis for that stage to be performed.
+
+# The pipeline manager
+More on this to come.
