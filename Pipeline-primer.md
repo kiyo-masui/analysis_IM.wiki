@@ -2,11 +2,13 @@ This document describe the analysis pipeline found in the analysis_IM github rep
 
 The analysis pipeline is broadly divided into two halves based on the format that the data takes.  These are the time stream, and the map.  In the first half of the pipeline, the data is still in the digital time stream format in which it came from the telescope.  Example of processing that occurs in this half include calibration and rfi cleaning.  There is then a gridding or map making process that compresses the time stream down to a map like object and an associated noise covariance matrix.  Once in a map like format, additional processing occurs doing things like foreground subtraction and power spectrum estimation.
 
+The data analysis is meant to be modular, divided into stages.  Each stage (whether be in the time_stream section or the map section) reads the data from disk, performs some processing and then writes it back to disk.  The stages are glued together into a pipeline and there are special modules to do the gluing.
+
 [[Time Stream Data Format]]
 
 [[Map Data Format]]
 
-[[Pipeline]]
+[[Pipeline and Stages]]
 
 [[Setting Up and Getting Started]]
 
