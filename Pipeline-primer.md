@@ -3,9 +3,9 @@ This document describe the analysis pipeline found in the analysis_IM github rep
 The analysis pipeline is broadly divided into two halves based on the format that the data takes.  These are the time stream and the map.  In the first half of the pipeline, the data is still in the digital time stream format in which is came from the telescope.  Example of procession that occurs in this half include calibration and rfi cleaning.  There is then a griding or map making process that compresses the time stream down to a map like object and an associated noise covariance matrix.  Once in a map like format, additional processing occurs doing things like foreground subtraction and power spectrum estimation.
 
 # Time stream data format
-The data comes from the telescope in a fits file format.  Generally it is broken into scans (in the current observing strategy there are 8 of these in each data file) and frequency windows (for spectrometer data there are also 8 of these).  Each scan contains a number of integration time bins (60 of 1 second each), and each time bin has 4 polarizations, 2 noise cal states (on, off) and a spectrum of frequencies (2048).  One of the key design philosophies of this pipeline is that the time stream data should never change format.  This means that for every step of the pipeline the input format is fits files similar to those produced by GBT, and the output format is the same.  This allows for steps of the pipeline to be easily dropped in and out of the analysis and have the whole thing still run.
+The data comes from the telescope in a fits file format.  Generally it is broken into scans (in the current observing strategy there are 8 of these in each data file) and frequency windows (for spectrometer data there are also 8 of these).  Each scan contains a number of integration time bins (60 of 1 second each), and each time bin has 4 polarizations, 2 noise cal states (on, off) and a spectrum of frequencies (2048).  One of the key design philosophies of this pipeline is that the time stream data should never change format.  This means that for every stage of the pipeline the input format is fits files similar to those produced by GBT, and the output format is the same.  This allows for stages of the pipeline to be easily dropped in and out of the analysis and have the whole thing still run.
 
-For example: lets say we have a steps on the pipeline, one that applies some filter to the time stream data and another that flags bad data.  The pipeline looks as follows.
+For example: lets say we have a stage in the pipeline, one that applies some filter to the time stream data and another that flags bad data.  The pipeline looks as follows.
 
 * raw gbt fits data -> flags bad data -> fits data -> filter -> fits data -> map making
 
@@ -31,8 +31,19 @@ The advantages are as follows:
 
 Note that with this modular set up there is no reason that a module would have to be written in a particular language.  However, if you do decide to use python for your module, I have written some infrastructure that will greatly facilitate things.
 
+## Pipeline stages
+
+We have already seen that we want to divide our pipeline up into independent stages.  To simplify the stitching of many stages together, the module pipeline.manager exists.  It allows you to build a complete pipeline made of many independent stages and have all the input parameters for all the stages in the same file.  Dropping stages in and out of the pipeline is easy.  This comes with a catch though, all stages must conform to a particular format to be executed by the pipeline manager (I actually think this is an advantage, since everyone will be writing similar looking code).  The particulars should in the module documentation for pipeline.manager (once I write it) but I will summarize it here.
+
+* A pipeline stage must be a class.
+* A pipeline stage must read all of its input parameters (including the list of files to process, output directory, any stage dependant configuration, etc.) using the kiyopy.parse_ini module.  No parameters passed on the command line, and obviously avoid hard coding any settings that will frequently change.
+* A stage's input parameter names must all start with 2 letters unique to that stage followed by an underscore.  Use parse_ini's prefix functionality for this.
+* The stage's __init__ method should accept three parameters: A file name or dictionary filled with the input parameters for the stage (which is then passed along to parse_ini), the number of processors to use nprocessors (default 1.  accept this parameter even if you have not yet threaded you stage.), and a feedback level parameter telling the module how much noise to make (default 2, range 0-10).
+* The stage must have a method named execute() that causes the entire analysis for that stage to be performed.
+
 ## Modules for time stream format
 
+### core.DataBlock
 The most important module in the time stream part of the pipeline is the core.data_block module which defines the DataBlock object.  The DataBlock object holds exactly 1 scans and 1 frequency windows worth of data.  That means that reading a fits file with 8 scans and 8 windows will give you 64 DataBlock objects.  Each DataBlock holds ALL the information required to make a new fits file.  This class enforces the policy that while data is in time stream format, each part of the pipeline should read and write data in the same (fits) format.
 
 The actual data may be found in an attribute of the DataBlock object: DataBlock.data.  This is a numpy masked array object, which to a first approximation may be treated as a numpy array.  The data array is 4 dimensional with the 4 axes corresponding to time, polarization, cal state and frequency. Feel free to modify and update the entries of a DataBlock.data object, but to completely replace the data array (with for instance an array of a different shape or data type), use the DataBlock.set_data method.  You should not need to do this very often.
@@ -43,9 +54,13 @@ Fields may be read or modified in place by accessing the DataBlock.field diction
 
 There frequency of each channel is not stored in the fits file, only the information required to calculate the frequency (the centre frequency and the frequency channel spacing).  For this reason, the DataBlock object has a calc_freq method.  After calling DataBlock.calc_freq(), there will be a DataBlock.freq attribute that is an 1D array with the same length at the frequency dimension of the data array (We don't store this in the field dictionary because all entries of the field dictionary are stored in fits files when written to disk).  Frequencies are in Hz.  Also pointing is stored as in the inconvenient AzEl coordinates and time as a UTC string instead of a more convenient float.  The conversions are made using DataBlock.calc_pointing() and DataBlock.calc_time() and can then be found in DataBlock.ra, DataBlock.dec and DataBlock.time.  All are 1D arrays with length shape(DataBlock.data)[0].
 
+Finally DataBlock has a history attribute (also implemented as a python dictionary) that keeps a complete history of the data, including every time it has been read, written or modified.  Every time you do something to the data, you should update it using the DataBlock.add_history method.  You can inspect the history with the DataBlock.print_history method.
 
+### core.fitGBT
+The next module you have to worry about is core.fitsGBT which allows you to read and write DataBlocks from and to fits files.  The module doc strings should be relatively self explanatory so I won't go into details.
 
-
+### time_stream.base_single
+Base class for making an analysis stage.  Eliminates all the boiler plate of reading in fits files and looping over them.  More on this to come.
 
 # Tips and Nuances
 
@@ -89,6 +104,10 @@ In addition your $PYTHONPATH variable MUST
 begin with a ':'.  The ':' is like adding a blank string
 to your python path and tells the interpreter that the current working
 directory is to be added to the path.
+
+# Contact
+
+Do not hesitate to contact Kiyo if any of this seems unclear or if the information you need is simply missing.  I'm doing my best to keep the documentation complete and up to date, but I will no doubt fail.
 
 
 
