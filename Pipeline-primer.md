@@ -31,12 +31,28 @@ The advantages are as follows:
 
 Note that with this modular set up there is no reason that a module would have to be written in a particular language.  However, if you do decide to use python for your module, I have written some infrastructure that will greatly facilitate things.
 
+## Modules for time stream format
+
+The most important module in the time stream part of the pipeline is the core.data_block module which defines the DataBlock object.  The DataBlock object holds exactly 1 scans and 1 frequency windows worth of data.  That means that reading a fits file with 8 scans and 8 windows will give you 64 DataBlock objects.  Each DataBlock holds ALL the information required to make a new fits file.  This class enforces the policy that while data is in time stream format, each part of the pipeline should read and write data in the same (fits) format.
+
+The actual data may be found in an attribute of the DataBlock object: DataBlock.data.  This is a numpy masked array object, which to a first approximation may be treated as a numpy array.  The data array is 4 dimensional with the 4 axes corresponding to time, polarization, cal state and frequency. Feel free to modify and update the entries of a DataBlock.data object, but to completely replace the data array (with for instance an array of a different shape or data type), use the DataBlock.set_data method.  You should not need to do this very often.
+
+The fits file stores much more information than just the data.  For instance it stores time stamps and pointing information.  I call these extra data 'fields'.  You can get access to this information through the DataBlock.field attribute.  The field attribute is a python dictionary and is thus normally indexed with strings not integers (i.e. DataBlock.field['field_name']).  Every entry in field is a 1D numpy array.  The length of the array is always the length of one of the data array dimensions.  This is best illustrated with an example.  One of the entries in DataBlock.field is 'CAL' which is an array of strings giving the cal state ('T' of 'F').  The 3rd dimension of the data array is normally length 2, so DataBlock.field['CAL'] = array(['T', 'F']).  The local sidereal time is found in the 'LST' field.  Obviously this quantity varies over the data time axis.  Lets assume that the 1sy axis of the data attribute is length 60 (60 second scan with 1 second integrations).  Then DataBlock.field['LST'] is an array with length 60.  The DataBlock object keeps track which axis corresponds to each field in another dictionary DataBlock.field_axes.  DataBlock.field_axes['CAL'] = ('cal',) and DataBlock.field_axes['LST'] = ('time',) (these are stored as tuples in case I want to eventually implement multidimensional fields).  For many fields, field_axis is just an empty tuple, in which case the associated field data is just a scalar.  The 'SCAN' field is an example, since each DataBlock object has a scan number (ex. DataBlock.field['SCAN'] = 42, DataBlock.field_axes['SCAN'] = ()).
+
+Fields may be read or modified in place by accessing the DataBlock.field dictionary, but to replace a field entirely or to make a new field, use the DataBlock.set_field method.  For a full list of the fields that are normally read from a fits file see the source code for core.fitsGBT.
+
+There frequency of each channel is not stored in the fits file, only the information required to calculate the frequency (the centre frequency and the frequency channel spacing).  For this reason, the DataBlock object has a calc_freq method.  After calling DataBlock.calc_freq(), there will be a DataBlock.freq attribute that is an 1D array with the same length at the frequency dimension of the data array (We don't store this in the field dictionary because all entries of the field dictionary are stored in fits files when written to disk).  Frequencies are in Hz.  Also pointing is stored as in the inconvenient AzEl coordinates and time as a UTC string instead of a more convenient float.  The conversions are made using DataBlock.calc_pointing() and DataBlock.calc_time() and can then be found in DataBlock.ra, DataBlock.dec and DataBlock.time.  All are 1D arrays with length shape(DataBlock.data)[0].
+
+
+
+
+
 # Tips and Nuances
 
-### Dependancies
+## Dependancies
 This code depends on the Kiyo's
 personal utilities package: kiyopy (available from github, user: kiyo-masui) as
-well as several external packages: scipy, numpy, ephem, pyfits.
+well as several external packages: scipy, numpy, ephem, pyfits.  Also, parts of the code require python > 2.6 and numpy > 1.3/scipy 0.7 (however there are features in the numpy 1.5/scipy 0.8 that I would eventually like to exploit, so if you have the option, download these).
 
 Note that for the paths to the different packages in the subdirectories to work
 out, the python interpreter should be invoked from the python_km directory. i.e.:
@@ -56,7 +72,7 @@ Ideally, any code pushed back to the github repository should be tested and
 pass the test suit (python test_*).  Also please be conscious of backward
 compatibility.
 
-### Environment Variables:
+## Environment Variables:
 
 Environment variable are used in the input files so that the same input file
 can be used on different systems (and by different users) without changing the
