@@ -55,12 +55,13 @@ python pipeline/test_manager.py
 ### Finishing
 To finish up, you will probably want set up the appropriate environment variables to point to the data.  See the text on the topic below.
 
-# Tips and Nuances
 
-## Dependancies
+# Dependancies
 This code depends on the Kiyo's
 personal utilities package: kiyopy (available from github, user: kiyo-masui) as
 well as several external packages: scipy, numpy, ephem, pyfits.  Also, parts of the code require python > 2.6 and numpy > 1.3/scipy 0.7 (however there are features in the numpy 1.5/scipy 0.8 that I would eventually like to exploit, so if you have the option, download these).
+
+### Internal Dependancies
 
 Note that for the paths to the different packages in the subdirectories to work
 out, the python interpreter should be invoked from the python_km directory. i.e.:
@@ -74,13 +75,9 @@ cd core
 python test_data_block.py
 
 This will make a difference for code that depends on code in a different
-directory.
+directory.  The other option (if you prefer it... I don't) is to add the python_km directory to your $PYTHONPATH.
 
-Ideally, any code pushed back to the github repository should be tested and
-pass the test suit (python test_*).  Also please be conscious of backward
-compatibility.
-
-## Environment Variables:
+# Environment Variables:
 
 Environment variable are used in the input files so that the same input file
 can be used on different systems (and by different users) without changing the
@@ -98,7 +95,7 @@ begin with a ':'.  The ':' is like adding a blank string
 to your python path and tells the interpreter that the current working
 directory is to be added to the path.
 
-## Compiling
+# Compiling
 Aravind's RFI code needs to be complied.
 
 ```bash
