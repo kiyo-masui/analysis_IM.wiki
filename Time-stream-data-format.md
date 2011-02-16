@@ -1,4 +1,5 @@
 # Time stream data format
+
 The data comes from the telescope in a fits file format.  Generally it is broken into scans (in the current observing strategy there are 8 of these in each data file) and frequency windows (for spectrometer data there are also 8 of these).  Each scan contains a number of integration time bins (60 of 1 second each), and each time bin has 4 polarizations, 2 noise cal states (on, off) and a spectrum of frequencies (2048).  One of the key design philosophies of this pipeline is that the time stream data should never change format.  This means that for every stage of the pipeline the input format is fits files similar to those produced by GBT, and the output format is the same.  This allows for stages of the pipeline to be easily dropped in and out of the analysis and have the whole thing still run.
 
 For example: lets say we have a stage in the pipeline, one that applies some filter to the time stream data and another that flags bad data.  The pipeline looks as follows.
@@ -47,3 +48,14 @@ The next module you have to worry about is core.fitsGBT which allows you to read
 
 ### time_stream.base_single
 Base class for making an analysis stage.  Eliminates all the boiler plate of reading in fits files and looping over them.  More on this to come.
+
+# Navigation
+[[Pipeline Primer]] Contents
+
+[[Time Stream Data Format]]
+
+[[Map Data Format]]
+
+[[Pipeline and Stages]]
+
+[[Setting Up and Getting Started]]
