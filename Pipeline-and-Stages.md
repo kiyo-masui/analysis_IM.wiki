@@ -11,3 +11,15 @@ We have already seen that we want to divide our pipeline up into independent sta
 
 # The pipeline manager
 More on this to come.
+
+
+# Navigation
+[[Pipeline Primer]] Contents
+
+[[Time Stream Data Format]]
+
+[[Map Data Format]]
+
+[[Pipeline and Stages]]
+
+[[Setting Up and Getting Started]]
