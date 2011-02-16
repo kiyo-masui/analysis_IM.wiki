@@ -18,5 +18,5 @@ If you need an example of how a particular module, function, or class should be 
 
 # Contact
 
-Do not hesitate to contact Kiyo if any of this seems unclear or if the information you need is simply missing.  I'm doing my best to keep the documentation complete and up to date, but I will no doubt fail.
+Do not hesitate to contact Kiyo if any of this seems unclear or if the information you need is simply missing.  I'm doing my best to keep the documentation complete and up to date, but I will no doubt fail (feel free to help and contribute to this primer).
 
