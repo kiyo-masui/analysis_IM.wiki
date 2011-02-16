@@ -62,6 +62,59 @@ The next module you have to worry about is core.fitsGBT which allows you to read
 ### time_stream.base_single
 Base class for making an analysis stage.  Eliminates all the boiler plate of reading in fits files and looping over them.  More on this to come.
 
+# Quick Start Guide
+
+### Dependancies
+Make sure you have all the dependencies listed below.  On the CITA machine chime, you can resolve all dependencies by pointing to my python libraries.  Type (for a bash shell, in 'csh export XXX=stuff' -> 'setenv XXX stuff'):
+
+```bash
+module load gcc python
+export PYTHONPATH=":/cita/h/home-3/kiyo/programs/python/lib:/cita/h/home-3/kiyo/programs/python/lib/python2.6/site-packages:$PYTHONPATH"
+```
+
+### Getting the code
+Now check out the code.  Note that these instructions can be adapted to get the kiyopy library if you are not pointing to my installation; check out the library and add it to your PYTHONPATH.  If you want to eventually have write privileges to the code repository you will need a github account with an ssh key set up.  I provide two sets of instructions, the first if you have a git hub account working (recommended), the second if you don't.  It isn't hard to change a repository without write permissions to one that does after the fact.
+
+If you a github account set up:
+
+```bash
+# Check that you have access to github
+ssh git@github.com
+# Check out a copy of the code
+git clone git@github.com:kiyo-masui/analysis_IM.git
+```
+If you want repository write permissions, you need to contact kiyo with your git user name.
+
+If you do not have a git hub accout:
+
+```bash
+git clone git://github.com/kiyo-masui/analysis_IM.git
+```
+
+### Compile Aravind's rfi code (optional)
+
+If you need the rfi flagger code:
+```bash
+cd analysis_IM/an
+swig -python rfi.i
+python setup.py build_ext --inplace
+cd ../..
+```
+
+
+### Making sure it all works
+
+To make sure it all works, try some of the unit tests:
+
+```bash
+cd analysis_IM/python_km
+python core/test_data_block.py
+python core/test_algebra.py
+python core/test_fitsGBT.py
+python map/test_tools.py
+python pipeline/test_manager.py
+```
+
 # Tips and Nuances
 
 ## Dependancies
@@ -105,12 +158,19 @@ begin with a ':'.  The ':' is like adding a blank string
 to your python path and tells the interpreter that the current working
 directory is to be added to the path.
 
+## Compiling
+Aravind's RFI code needs to be complied.
+
+```bash
+cd analysis_IM/an
+swig -python rfi.i
+python setup.py build_ext --inplace
+```
+
+Nothing else needs to be compiled at this time.
+
+
 # Contact
 
 Do not hesitate to contact Kiyo if any of this seems unclear or if the information you need is simply missing.  I'm doing my best to keep the documentation complete and up to date, but I will no doubt fail.
-
-
-
-
-
 
