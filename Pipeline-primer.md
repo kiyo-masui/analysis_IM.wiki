@@ -71,6 +71,7 @@ Make sure you have all the dependencies listed below.  On the CITA machine chime
 module load gcc python
 export PYTHONPATH=":/cita/h/home-3/kiyo/programs/python/lib:/cita/h/home-3/kiyo/programs/python/lib/python2.6/site-packages:$PYTHONPATH"
 ```
+Add these lines to your .bachrc or .tcshrc.
 
 ### Getting the code
 Now check out the code.  Note that these instructions can be adapted to get the kiyopy library if you are not pointing to my installation; check out the library and add it to your PYTHONPATH.  If you want to eventually have write privileges to the code repository you will need a github account with an ssh key set up.  I provide two sets of instructions, the first if you have a git hub account working (recommended), the second if you don't.  It isn't hard to change a repository without write permissions to one that does after the fact.
