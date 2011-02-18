@@ -11,6 +11,10 @@ export PYTHONPATH=":/cita/h/home-3/kiyo/programs/python/lib:/cita/h/home-3/kiyo/
 ```
 Add these lines to your .bachrc or .tcshrc.
 
+This code depends on the Kiyo's
+personal utilities package: kiyopy (available from github, user: kiyo-masui) as
+well as several external packages: scipy, numpy, ephem, pyfits.  Also, parts of the code require python > 2.6 and numpy > 1.3/scipy 0.7 (however there are features in the numpy 1.5/scipy 0.8 that I would eventually like to exploit, so if you have the option, download these).
+
 ### Getting the code
 Now check out the code.  Note that these instructions can be adapted to get the kiyopy library if you are not pointing to my installation; check out the library and add it to your PYTHONPATH.  If you want to eventually have write privileges to the code repository you will need a github account with an ssh key set up.  I provide two sets of instructions, the first if you have a git hub account working (recommended), the second if you don't.  It isn't hard to change a repository without write permissions to one that does after the fact.
 
@@ -41,46 +45,7 @@ python setup.py build_ext --inplace
 cd ../..
 ```
 
-
-### Making sure it all works
-
-To make sure it all works, try some of the unit tests:
-
-```bash
-cd analysis_IM/python_km
-python core/test_data_block.py
-python core/test_algebra.py
-python core/test_fitsGBT.py
-python map/test_tools.py
-python pipeline/test_manager.py
-```
-
-### Finishing
-To finish up, you will probably want set up the appropriate environment variables to point to the data.  See the text on the topic below.
-
-
-# Dependancies
-This code depends on the Kiyo's
-personal utilities package: kiyopy (available from github, user: kiyo-masui) as
-well as several external packages: scipy, numpy, ephem, pyfits.  Also, parts of the code require python > 2.6 and numpy > 1.3/scipy 0.7 (however there are features in the numpy 1.5/scipy 0.8 that I would eventually like to exploit, so if you have the option, download these).
-
-### Internal Dependancies
-
-Note that for the paths to the different packages in the subdirectories to work
-out, the python interpreter should be invoked from the python_km directory. i.e.:
-
-python core/test_data_block.py
-
-not :
-
-cd core
-
-python test_data_block.py
-
-This will make a difference for code that depends on code in a different
-directory.  The other option (if you prefer it... I don't) is to add the python_km directory to your $PYTHONPATH.
-
-# Environment Variables:
+### Environment Variables (optional):
 
 Environment variable are used in the input files so that the same input file
 can be used on different systems (and by different users) without changing the
@@ -98,16 +63,45 @@ begin with a ':'.  The ':' is like adding a blank string
 to your python path and tells the interpreter that the current working
 directory is to be added to the path.
 
-# Compiling
-Aravind's RFI code needs to be complied.
+### Generate Test Data
+
+To test that the code is working you need test data. The test data is to big to store in the repository.  There are a few ways to get this.  First, the test data was mailed around to a few people.  Otherwise you can generate it.  Make sure that $GBT10B_DATA is set as above and that it has session 01 data in it.  Now type:
 
 ```bash
-cd analysis_IM/an
-swig -python rfi.i
-python setup.py build_ext --inplace
+python core/make_test_GBT_fits_file.py
 ```
 
-Nothing else needs to be compiled at this time.
+A file named testfile_GBTfits.fits should appear in the python_km directory.
+
+
+### Making sure it all works
+
+To make sure it all works, try some of the unit tests:
+
+```bash
+cd analysis_IM/python_km
+python core/test_data_block.py
+python core/test_algebra.py
+python core/test_fitsGBT.py
+python map/test_tools.py
+python pipeline/test_manager.py
+```
+
+### Internal Dependancies
+
+Note that for the paths to the different packages in the subdirectories to work
+out, the python interpreter should be invoked from the python_km directory. i.e.:
+
+python core/test_data_block.py
+
+not :
+
+cd core
+
+python test_data_block.py
+
+This will make a difference for code that depends on code in a different
+directory.  The other option (if you prefer it... I don't) is to add the python_km directory to your $PYTHONPATH.
 
 
 # Navigation
