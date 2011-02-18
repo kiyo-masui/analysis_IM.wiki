@@ -9,6 +9,7 @@ Make sure you have all the dependencies listed below.  On the CITA machine chime
 module load gcc python
 export PYTHONPATH=":/cita/h/home-3/kiyo/programs/python/lib:/cita/h/home-3/kiyo/programs/python/lib/python2.6/site-packages:$PYTHONPATH"
 ```
+
 Add these lines to your .bachrc or .tcshrc.
 
 This code depends on the Kiyo's
