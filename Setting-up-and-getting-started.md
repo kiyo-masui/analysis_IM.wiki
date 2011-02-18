@@ -65,7 +65,7 @@ directory is to be added to the path.
 
 ### Generate Test Data
 
-To test that the code is working you need test data. The test data is to big to store in the repository.  There are a few ways to get this.  First, the test data was mailed around to a few people.  Otherwise you can generate it.  Make sure that $GBT10B_DATA is set as above and that it has session 01 data in it.  Now type:
+To test that the code is working you need test data. The test data is to big to store in the repository.  There are a few ways to get this.  First, you can download the test data [[here|http://www.cita.utoronto.ca/~kiyo/gbt_figures/testfile_GBTfits.fits]].  Otherwise you can generate it.  Make sure that $GBT10B_DATA is set as above and that it has session 01 data in it.  Now type:
 
 ```bash
 python core/make_test_GBT_fits_file.py
