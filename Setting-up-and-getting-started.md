@@ -3,7 +3,7 @@
 # Quick Start Guide
 
 ### Dependancies
-Make sure you have all the dependencies listed below.  On the CITA machine chime, you can resolve all dependencies by pointing to my python libraries.  Type (for a bash shell, in 'csh export XXX=stuff' -> 'setenv XXX stuff'):
+Make sure you have all the dependencies listed below.  On the CITA machine chime, you can resolve all dependencies by pointing to my python libraries.  Type (for a bash shell, in csh 'export XXX=stuff' -> 'setenv XXX stuff'):
 
 ```bash
 module load gcc python
