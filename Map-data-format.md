@@ -56,7 +56,7 @@ This is best illustrated with an example.  Lets say you have a mat_array object 
 * Mat.cols = (0, 1, 3, 4, 5)
 * Mat.axes = ('a', 'b', 'c', 'd', 'e', 'f')
 
-The Mat is a \(h*i*j\) by \(h*i*k*m*n\) matrix.  If we subscript Mat[3,5,2,7,6,1] we get the element of the matrix corresponding to row \(3*i*j + 5*j + 2\) and column \(3*i*k*m*n + 5*k*m*n + 7*m*n + 6*n + 1\).  The matrix is block diagonal with block sizes j by \(k*m*n\).
+Mat is a \(h*i*j\) by \(h*i*k*m*n\) matrix.  If we subscript Mat[3,5,2,7,6,1] we get the element of the matrix corresponding to row \(3*i*j + 5*j + 2\) and column \(3*i*k*m*n + 5*k*m*n + 7*m*n + 6*n + 1\).  The matrix is block diagonal with block sizes j by \(k*m*n\).
 
 Eventually, I intend to add support for reording the axes, so that for instance the slowly varying row axis of a matrix can be swapped with the fastest varying axis.  This would correspond to rotating the matrix to a certain frame.
 
