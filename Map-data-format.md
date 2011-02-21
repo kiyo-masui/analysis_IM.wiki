@@ -16,7 +16,7 @@ data in numpy ndarray format but know how to reorgainze the data into an matrix
 or vector format.  Some basic matrix operations are also provided.
 
 Also fully supported is writting the data to and from disk in a standard,
-portable format that can easily be read in another language.  This is based on
+portable format that can easily be read in a* nother language.  This is based on
 numpy's npy format.  Also fully supported is memory mapping; the ability to
 manipulate an array stored on disk as if it was in memory.  This will be very
 important as data sets become to large to store in memory and when operations
@@ -34,10 +34,10 @@ should you) access the info dictionary yourself.  Everything you need from it
 should be available from aliased attributes.  For instance mat.info['axes'] can
 be retrived and set through mat.axes.
 
-```mat```s and ```vect```s are multidimensional arrays, with each dimension given a name
+mats and vects are multidimensional arrays, with each dimension given a name
 which can be found in the .axes attribute (tuple of strings or None).
 The meta data tells us how to
-sore our multidimentional data into 1 dimensional vectors and 2 dimensional
+sort our multidimentional data into 1 dimensional vectors and 2 dimensional
 matricies.  For vects this is simple, the data is simply numpy flattened to 1D.
 For mats, this is quite a bit more complicated.  mats have attributes 'rows'
 and 'cols' which are tuples of integers and tell us whether a certain dimension
@@ -48,6 +48,17 @@ dimension.  For the time being, column dimensions must be the right most
 dimensions, followed by the row dimensions, with diagonal dimensions the left
 most.  There is no reason this last restriction cannot be lifted in the future,
 someone just has to implement it.
+
+This is best illustrated with an example.  Lets say you have a mat_array object called Mat with the following attributes:
+
+* Mat.shape (attribute inherited from numpy arrays) = (h, i, j, k, m, n), where all these letters are integers.
+* Mat.rows = (0, 1, 2)
+* Mat.cols = (0, 1, 3, 4, 5)
+* Mat.axes = ('a', 'b', 'c', 'd', 'e', 'f')
+
+The Mat is a \(h*i*j\) by \(h*i*k*m*n\) matrix.  If we subscript Mat[3,5,2,7,6,1] we get the element of the matrix corresponding to row \(3*i*j + 5*j + 2\) and column \(3*i*k*m*n + 5*k*m*n + 7*m*n + 6*n + 1\).  The matrix is block diagonal with block sizes j by \(k*m*n\).
+
+Eventually, I intend to add support for reording the axes, so that for instance the slowly varying row axis of a matrix can be swapped with the fastest varying axis.  This would correspond to rotating the matrix to a certain frame.
 
 As an example of how this might be usefull, here is an example.  Consider an
 matrix 'M' with 3 row dimensions named ('a', 'b', 'c') and 2 column dimensions
