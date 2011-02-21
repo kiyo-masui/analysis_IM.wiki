@@ -3,6 +3,8 @@
 After map making it is more convenient to explicitly think of the data as a vector and with associated matrices.  The primary module for storing, reading an writing data of this kind can be found in core.algebra. This module provides vector and matrix interfaces tailored to the needs of
 intensity mapping analysis.
 
+## core.algebra
+
 At the heart of this module is the need to organize multidimensional data (such
 as a map which has 3 axes: ra, dec, frequency) as a 1D vector for linear
 algegra operations.  However we do not want to lose the multidimensional
@@ -21,10 +23,10 @@ important as data sets become to large to store in memory and when operations
 need to be performed in parrallel using SCALAPACK.
 
 ### Matrix and Vector classes
-The highest level objects defined in this module are the 'mat' and the 'vect'.
+The highest level objects defined in this module are the ```mat``` and the ```vect```.
 Each comes in two flavours depending on whether the data is stored in memory (a
-numpy array) or on disk (a numpy memmap).  These are named mat_array,
-mat_memmap, vect_array and vect_memmap.  To first order, these objects are just
+numpy array) or on disk (a numpy memmap).  These are named ```mat_array```,
+```mat_memmap```, ```vect_array``` and ```vect_memmap```.  To first order, these objects are just
 their numpy counterparts with an added info attribute (mat.info).  info is a
 python dictionary that hold some extra meta data.  It is stored in a dictionary
 to facilitate writing to disk.  For the most part, you never need to (nor ever
@@ -32,7 +34,7 @@ should you) access the info dictionary yourself.  Everything you need from it
 should be available from aliased attributes.  For instance mat.info['axes'] can
 be retrived and set through mat.axes.
 
-mats and vects are multidimensional arrays, with each dimension given a name
+```mat```s and ```vect```s are multidimensional arrays, with each dimension given a name
 which can be found in the .axes attribute (tuple of strings or None).
 The meta data tells us how to
 sore our multidimentional data into 1 dimensional vectors and 2 dimensional
