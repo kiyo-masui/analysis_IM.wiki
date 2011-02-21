@@ -15,10 +15,17 @@ For example look at the ```noise.noise_power``` module.  This first thing after 
 
 Next up is the prefix: 'np_'.  Thus, in the parameter file for this stage, there should be the assignment ```np_input_root = 'path to the input data'``` and the default value is "./".
 
-Next is the class definition; the stage itself.  This is the thing that you invoke to perform the analysis associated with this stage and the thing to give to the pipeline manager (described below).  The first method is the ```__init__``` method which is called when you create a new instance of the stage.
+Next is the class definition; the stage itself.  This is the thing that you invoke to perform the analysis associated with this stage and the thing to give to the pipeline manager (described below).  The first method is the ```__init__``` method which is called when you create a new instance of the stage.  This init method can basically be cut and pasted to any other stages, but you can also add anything else you want for initial set up.  Essentially it uses the kiyopy.parse_ini module to read in input parameters based on the params_init dictionary and prefix string described above.  Notice that parameters can be read from either a file or a dictionary.  The dictionary functionality is used in the by the pipeline manager below.
+
+The execute method initiates the rest of the analysis.  There isn't a whole lot to be said here.  Do what ever you would like.
+
+### time_stream.BaseSingle
+
+I have provided a base class to help build pipeline modules in ```time_stream.BaseSingle```.  All the looping over files, IFs and scans is already done, all you have to do is replace the ```action``` method which performs an action on a single DataBlock object.  This greatly simplifies writing modules where both the input and output is the time stream fits file format.  It is also threaded.
 
 # The pipeline manager
-More on this to come.
+
+The pipeline manager (```pipeline.manager```) provides a way to string many analysis stages together.
 
 
 # Navigation
