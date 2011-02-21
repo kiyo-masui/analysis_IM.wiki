@@ -9,6 +9,14 @@ We have already seen that we want to divide our pipeline up into independent sta
 * The stage's ```__init__``` method should accept three parameters: A file name or dictionary filled with the input parameters for the stage (which is then passed along to parse_ini), the number of processors to use nprocessors (default 1.  accept this parameter even if you have not yet threaded you stage.), and a feedback level parameter telling the module how much noise to make (default 2, range 0-10).
 * The stage must have a method named execute() that causes the entire analysis for that stage to be performed.
 
+### Example
+
+For example look at the ```noise.noise_power``` module.  This first thing after the import statements in the params_init assignment.  This is the dictionary that lists the parameters that this module will read from file.  The values in the dictionary give the default values for these parameters.  The first few parameters are just IO, and the later ones are configuration for the Stage.
+
+Next up is the prefix: 'np_'.  Thus, in the parameter file for this stage, there should be the assignment ```np_input_root = 'path to the input data'``` and the default value is "./".
+
+Next is the class definition; the stage itself.  This is the thing that you invoke to perform the analysis associated with this stage and the thing to give to the pipeline manager (described below).  The first method is the ```__init__``` method which is called when you create a new instance of the stage.
+
 # The pipeline manager
 More on this to come.
 
