@@ -7,20 +7,20 @@ intensity mapping analysis.
 
 At the heart of this module is the need to organize multidimensional data (such
 as a map which has 3 axes: ra, dec, frequency) as a 1D vector for linear
-algegra operations.  However we do not want to lose the multidimensional
+algebra operations.  However we do not want to lose the multidimensional
 organization of the data.  In addition there are efficiencies to be gained by
-orgainizing data in a multidimensional way.  For example, some matricies will
+organizing data in a multidimensional way.  For example, some matrices will
 be block diagonal in that they will not couple different frequency bins.  We
 would like to exploit this.  To address this, classes are provided that store
-data in numpy ndarray format but know how to reorgainze the data into an matrix
+data in numpy ndarray format but know how to reorganize the data into an matrix
 or vector format.  Some basic matrix operations are also provided.
 
-Also fully supported is writting the data to and from disk in a standard,
-portable format that can easily be read in a* nother language.  This is based on
+Also fully supported is writing the data to and from disk in a standard,
+portable format that can easily be read in another language.  This is based on
 numpy's npy format.  Also fully supported is memory mapping; the ability to
 manipulate an array stored on disk as if it was in memory.  This will be very
 important as data sets become to large to store in memory and when operations
-need to be performed in parrallel using SCALAPACK.
+need to be performed in parallel using SCALAPACK.
 
 ### Matrix and Vector classes
 The highest level objects defined in this module are the ```mat``` and the ```vect```.
@@ -32,16 +32,16 @@ python dictionary that hold some extra meta data.  It is stored in a dictionary
 to facilitate writing to disk.  For the most part, you never need to (nor ever
 should you) access the info dictionary yourself.  Everything you need from it
 should be available from aliased attributes.  For instance mat.info['axes'] can
-be retrived and set through mat.axes.
+be retrieved and set through mat.axes.
 
 mats and vects are multidimensional arrays, with each dimension given a name
 which can be found in the .axes attribute (tuple of strings or None).
 The meta data tells us how to
-sort our multidimentional data into 1 dimensional vectors and 2 dimensional
-matricies.  For vects this is simple, the data is simply numpy flattened to 1D.
+sort our multidimensional data into 1 dimensional vectors and 2 dimensional
+matrices.  For vects this is simple, the data is simply numpy flattened to 1D.
 For mats, this is quite a bit more complicated.  mats have attributes 'rows'
 and 'cols' which are tuples of integers and tell us whether a certain dimension
-should be identifed in the 2D matrix as varying over column or varying over
+should be identified in the 2D matrix as varying over column or varying over
 row.  Every dimension must appear in at least one of rows or cols.  A dimension
 may appear in both, which means the matrix is block diagonal over that
 dimension.  For the time being, column dimensions must be the right most
@@ -58,9 +58,9 @@ This is best illustrated with an example.  Lets say you have a mat_array object 
 
 Mat is a \(h*i*j\) by \(h*i*k*m*n\) matrix.  If we subscript Mat[3,5,2,7,6,1] we get the element of the matrix corresponding to row \(3*i*j + 5*j + 2\) and column \(3*i*k*m*n + 5*k*m*n + 7*m*n + 6*n + 1\).  The matrix is block diagonal with block sizes j by \(k*m*n\).
 
-Eventually, I intend to add support for reording the axes, so that for instance the slowly varying row axis of a matrix can be swapped with the fastest varying axis.  This would correspond to rotating the matrix to a certain frame.
+Eventually, I intend to add support for reordering the axes, so that for instance the slowly varying row axis of a matrix can be swapped with the fastest varying axis.  This would correspond to rotating the matrix to a certain frame.
 
-As an example of how this might be usefull, here is an example.  Consider an
+As an example of how this might be useful, here is an example.  Consider an
 matrix 'M' with 3 row dimensions named ('a', 'b', 'c') and 2 column dimensions
 ('x', 'y').  Now consider a vector 'V' with 2 dimensions ('x', 'y') (with axis
 'x' the same length of M axis 'x', etc.).  What should the structure of the
