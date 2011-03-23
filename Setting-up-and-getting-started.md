@@ -36,6 +36,48 @@ If you do not have a git hub accout:
 git clone git://github.com/kiyo-masui/analysis_IM.git
 ```
 
+### Making your branch (Don't skip this step)
+
+You should make a git branch of the code for you to work on.  That way you will have full control over the code in that branch, not having to worry about changes other people introduce in the master branch.  Also, you can change the code without worrying about messing other people up.  This only takes a moment, so please just do it.
+
+First choose a branch name.  Here we will use `branch_name`.  Then run:
+
+```bash
+cd analysis_IM
+# Make the branch
+git branch branch_name
+# Switch to the new branch
+git checkout branch_name
+# Put the new branch into the github repository
+git push origin branch_name
+```
+
+You can make as many branches as you'd like.  Here are some useful commands regarding branches:
+
+```bash
+# Show all the current branches
+git branch
+# Keep your local version of the main branch in sync (do this often)
+git checkout master # then
+git pull origin master
+# Merge changes in master into your own branch (do this often)
+git checkout branch_name # then
+git merge master
+# Synchronize your branch in the main repository, with your local version
+git checkout branch_name
+git push origin branch_name
+```
+
+Only authorized people (Kiyo) are allowed to merge a working branch into the main (master) branch.  This is to reduce the number of catastrophic bugs that make their way into the production branch.  There are no permissions set, I'm just relying on everyone playing nice.  The following commands are verboden (Don't run then or anything similar):
+
+```bash
+# Pushing any code into the main branch at git hub
+git push origin master 
+# merging your branch into master locally, not forbidden, but not recommended.
+git checkout master # then
+git merge branch_name
+```
+
 ### Compile Aravind's rfi code (optional)
 
 If you need the rfi flagger code:
@@ -43,7 +85,6 @@ If you need the rfi flagger code:
 cd analysis_IM/an
 swig -python rfi.i
 python setup.py build_ext --inplace
-cd ../..
 ```
 
 ### Environment Variables (optional):
