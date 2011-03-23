@@ -71,7 +71,7 @@ git checkout branch_name
 git push origin branch_name
 ```
 
-Only authorized people (Kiyo) are allowed to merge a working branch into the main (master) branch.  This is to reduce the number of catastrophic bugs that make their way into the production branch.  There are no permissions set, I'm just relying on everyone playing nice.  The following commands are verboden (Don't run then or anything similar):
+Only authorized people (Kiyo) are allowed to merge a working branch into the main (master) branch.  This is to reduce the number of catastrophic bugs that make their way into the production branch.  There are no permissions set, I'm just relying on everyone playing nice.  The following commands are verboden (Don't run them or anything similar):
 
 ```bash
 # Pushing any code into the main branch at git hub
