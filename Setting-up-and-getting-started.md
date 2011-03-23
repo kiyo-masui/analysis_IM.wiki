@@ -44,6 +44,9 @@ First choose a branch name.  Here we will use `branch_name`.  Then run:
 
 ```bash
 cd analysis_IM
+# If you've already been working in the master branch, you will need to commit any changes.  
+# This is safe as long as you never push to master
+git commit -a -m "message"
 # Make the branch
 git branch branch_name
 # Switch to the new branch
