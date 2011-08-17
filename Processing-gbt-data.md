@@ -29,8 +29,9 @@ ssh-add ~/.ssh/id_rsa
 Note that this has to only be put in once every beef session. If you have 5 beef terminals open, you only have to type this into the first one to be able to ssh into euclid from any other terminal.  
   
   
-## The Work  
-In one terminal, ssh into beef, then:
+## The data_log.ini File 
+This file keeps track of everything you want to do.  
+In one terminal, ssh into beef, then:  
 
 ```bash
 # The file that tells the program what to do and which files to work on.
