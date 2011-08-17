@@ -17,7 +17,7 @@ ssh beef
 For the code to work correctly, you need some things set up when you log in. Do not change the '.bashrc' file in your home folder, it is not actually there. Anything you want to change should be done in '.bash_profile'.
 
 This is very simple. Copy what is in Liviu's '.bash_profile' and his 'config/lcalinbashrc' into an equivalent location in your home folder. Note that his 'config/lcalinbashrc' and 'config/kiyobashrc' are the exact same, so choose which you want and you don't have to change it.  
-Note: Liviu's home folder is called 'lcalin'  
+Note: Liviu's home folder is called 'lcalin'.  
   
 ## Setup When Logging in Every Time  
 While you are working in 'beef', you must also be able to login to 'euclid'. If you have ever tried sshing into euclid, you have to put in your password each time you login to it. The program that backs up the data must be able to ssh into euclid WITHOUT a password. To do this, every time you login to beef, type in:  
