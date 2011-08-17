@@ -8,7 +8,7 @@ To get onto beef, open a terminal and type in:
 
 ```bash
 ssh xxxxx@ssh.gb.nrao.edu  
-# where 'xxxxx' is your GBT username. Then:  
+# Where 'xxxxx' is your GBT username. Then:  
 ssh beef
 ```  
   
@@ -29,3 +29,17 @@ ssh-add ~/.ssh/id_rsa
 Note that this has to only be put in once every beef session. If you have 5 beef terminals open, you only have to type this into the first one to be able to ssh into euclid from any other terminal.  
   
   
+## The Work  
+In one terminal, ssh into beef, then:
+
+```bash
+# The file that tells the program what to do and which files to work on.
+vim ~kmasui/GBT10B_036/data_log.ini
+```
+
+### Getting Into Euclid  
+Make sure that the program signs into your account on euclid at this line:  
+
+```bash
+archive_root = "xxxxx@euclid:/mnt/ehd1/scratch/"
+# Where 'xxxxx' is your GBT username.
