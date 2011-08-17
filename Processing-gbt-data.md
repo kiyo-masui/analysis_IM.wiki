@@ -7,8 +7,7 @@ To get onto beef, open a terminal and type in:
 
 ```bash
 ssh xxxxx@ssh.gb.nrao.edu  
-#where 'xxxxx' is your GBT username.  
-#Then:  
+# where 'xxxxx' is your GBT username. Then:  
 ssh beef
 ```  
 
