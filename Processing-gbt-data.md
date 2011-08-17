@@ -20,4 +20,12 @@ This is very simple. Copy what is in my '.bash_profile' and my 'config/lcalinbas
   
   
 ## Setup When Logging in Every Time  
-Hi there.  
+While you are working in 'beef', you must also be able to login to 'euclid'. If you have ever tried sshing into euclid, you have to put in your password each time you login to it. The program that backs up the data must be able to ssh into euclid WITHOUT a password. To do this, every time you login to beef, type in:  
+
+```bash
+ssh-add ~/.ssh/id_rsa
+```
+
+Note that this has to only be put in once every beef session. If you have 5 beef terminals open, you only have to type this into the first one to be able to ssh into euclid from any other terminal.  
+  
+  
