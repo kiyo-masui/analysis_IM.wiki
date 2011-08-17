@@ -49,7 +49,7 @@ archive_root = "xxxxx@euclid:/mnt/ehd1/scratch/"
 ### Adding New Sessions To The Conversions  
 To get new files to be processed, you must add the session as a dictionary to 'sessions'. Here, the different parameters will be explained.
 
-"number" - The session number.
+"number" - The session number.  
 "guppi_input_root" - The location that GBT has saved the session data.  
   This will always be '/data1/xxxxx/AGBT10B_036/". Where 'xxxxx' is your GBT username.
   Note that now that we are on 11B (or 11C) the data will get saved to "AGBT11B_xx/"
