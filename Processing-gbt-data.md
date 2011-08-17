@@ -52,8 +52,8 @@ To get new files to be processed, you must add the session as a dictionary to 's
 "number" - The session number.  
 
 "guppi_input_root" - The location that GBT has saved the session data.  
-  This will always be '/data1/xxxxx/AGBT10B_036/". Where 'xxxxx' is your GBT username.
-  Note that now that we are on 11B (or 11C) the data will get saved to "AGBT11B_xx/"
+  This will always be '/data1/xxxxx/AGBT10B_036/'. Where 'xxxxx' is your GBT username.
+  Note that now that we are on 11B the data will get saved to 'AGBT11B_xxx/'
   Note that some sessions do not have this. At the beginning of the data_log file, there is a default input root:  
 
 ```bash
@@ -61,6 +61,16 @@ default_guppi_input_root = "/data1/tvoytek/AGBT10B_036/"
 ```
 
   Feel free to change this to one that is more relevant if needed.  
+
+"guppi_dir" - The session date.  
+  This is one of the sub-folders in 'guppi_input_root'. The session number is not written here so make sure you match up the proper date with the session number.  
+  If the session all occurred in one day, this parameter will have only one value.  
+  If the session ran into the next day (according to UTC time), there will be 2 folders with data with one session. This parameter will then be a list of 2 values.  
+
+"guppi_session" - A number that gets added to the name of the scans. This can ONLY be found by going on beef and cd-ing into the above directory.  
+  Note that this may have more than one value for the exact same reason as 'guppi_dir'.  
+
+
 
   {
   "number" : 74,
