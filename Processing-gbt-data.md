@@ -70,7 +70,9 @@ default_guppi_input_root = "/data1/tvoytek/AGBT10B_036/"
 "guppi_session" - A number that gets added to the name of the scans. This can ONLY be found by going on beef and cd-ing into the above directory.  
   Note that this may have more than one value for the exact same reason as 'guppi_dir'.  
 
-
+"sources" - The name of the scan along with which scan pertains to them.  
+  It is useful to cd into "guppi_dir" if you are not already in there.
+  The name of the source is found in between "guppi_session" and the scan number. Make sure the name matches. For some reason "3C48" has a capital C and "3c67" has a lowercase c.
 
   {
   "number" : 74,
