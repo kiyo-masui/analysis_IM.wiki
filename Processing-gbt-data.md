@@ -44,3 +44,31 @@ Make sure that the program signs into your account on euclid at this line:
 ```bash
 archive_root = "xxxxx@euclid:/mnt/ehd1/scratch/"
 # Where 'xxxxx' is your GBT username.
+
+### Adding New Sessions To The Conversions  
+To get new files to be processed, you must add the session as a dictionary to 'sessions'. Here, the different parameters will be explained.
+
+"number" - The session number.
+"guppi_input_root" - The location that GBT has saved the session data.  
+  This will always be '/data1/xxxxx/AGBT10B_036/". Where 'xxxxx' is your GBT username.
+  Note that now that we are on 11B (or 11C) the data will get saved to "AGBT11B_xx/"
+  Note that some sessions do not have this. At the beginning of the data_log file, there is a default input root:  
+
+```bash
+default_guppi_input_root = "/data1/tvoytek/AGBT10B_036/"
+```
+
+  Feel free to change this to one that is more relevant if needed.  
+
+  {
+  "number" : 74,
+  "guppi_input_root" : "/data1/lcalin/AGBT10B_036/",
+  "guppi_dir" : ["20110609", "20110610"],
+  "guppi_session" : ["55721", "55722"],
+   "sources" : [
+              ("3C286", [6, 8, 210, 212]),
+              ("3C48", [570, 572]),
+              ("wigglez15hrst", range(10,209,8) + range(216,311,8)),
+              ("wigglez22hrst", range(314,569,8) + range(574,653,8))
+                          ]
+  },
