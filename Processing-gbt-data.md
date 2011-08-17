@@ -44,6 +44,7 @@ Make sure that the program signs into your account on euclid at this line:
 ```bash
 archive_root = "xxxxx@euclid:/mnt/ehd1/scratch/"
 # Where 'xxxxx' is your GBT username.
+```
 
 ### Adding New Sessions To The Conversions  
 To get new files to be processed, you must add the session as a dictionary to 'sessions'. Here, the different parameters will be explained.
