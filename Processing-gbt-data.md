@@ -49,9 +49,9 @@ archive_root = "xxxxx@euclid:/mnt/ehd1/scratch/"
 ### Adding New Sessions To The Conversions  
 To get new files to be processed, you must add the session as a dictionary to 'sessions'. Here, the different parameters will be explained.
 
-"number" - The session number.  
+* "number" - The session number.  
 
-"guppi_input_root" - The location that GBT has saved the session data.  
+* "guppi_input_root" - The location that GBT has saved the session data.  
   This will always be '/data1/xxxxx/AGBT10B_036/'. Where 'xxxxx' is your GBT username.  
   Note that now that we are on 11B the data will get saved to 'AGBT11B_xxx/'.  
   Note that some sessions do not have this. At the beginning of the data_log file, there is a default input root:  
@@ -62,15 +62,15 @@ default_guppi_input_root = "/data1/tvoytek/AGBT10B_036/"
 
   Feel free to change this to one that is more relevant if needed.  
 
-"guppi_dir" - The session date.  
+* "guppi_dir" - The session date.  
   This is one of the sub-folders in 'guppi_input_root'. The session number is not written here so make sure you match up the proper date with the session number.  
   If the session all occurred in one day, this parameter will have only one value.  
   If the session ran into the next day (according to UTC time), there will be 2 folders with data with one session. This parameter will then be a list of 2 values.  
 
-"guppi_session" - A number that gets added to the name of the scans. This can ONLY be found by going on beef and cd-ing into the above directory.  
+* "guppi_session" - A number that gets added to the name of the scans. This can ONLY be found by going on beef and cd-ing into the above directory.  
   Note that this may have more than one value for the exact same reason as 'guppi_dir'.  
 
-"sources" - The name of the scan along with which scan pertains to them.  
+* "sources" - The name of the scan along with which scan pertains to them.  
   It is useful to cd into "guppi_dir" if you are not already in there.
   The name of the source is found in between "guppi_session" and the scan number. Make sure the name matches. For some reason "3C48" has a capital C and "3c67" has a lowercase c.
 
