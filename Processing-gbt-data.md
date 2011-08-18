@@ -126,4 +126,30 @@ python scripts/psrfits_to_sdfits.py auto ~kmasui/GBT10B_036/data_log.ini &
 # Note: First the sessions are backed up, THEN they get converted.
 # To see how the backing up to disk is going, do:
 cat conversion.sync
+# You can also keep checking on euclid if you want.
+# To see how the converting is going (first scans are converted, then quality pdfs are made):
+cat conversion.log
+# Any errors get written here:
+cat conversion.err
+# The .err file should stay empty the whole time meaning there are no errors.
+# Then just wait until it finishes.
 ```
+
+## Getting the files to CITA
+All of the converted files are stored in Kiyo's directory. The files and their corresponding quality pdf will be rsynced over:
+
+```bash
+# On a terminal that has access to raid-project:
+# Go to the appropriate folder and sync the data.
+cd /mnt/raid-project/gmrt/kiyo/wiggleZ/quality/
+rsync -avP -essh xxxxx@ssh.gb.nrao.edu:/home/scratch/kmasui/quality/* .
+cd /mnt/raid-project/gmrt/kiyo/wiggleZ/guppi_data/
+rsync -avP -essh @ssh.gb.nrao.edu:/home/scratch/kmasui/converted_fits/* .
+# Where 'xxxxx' is your GBT username.
+# Transferring the pdfs is really fast while gettign the converted files
+# over takes a while because of their size.
+```
+
+## Congratulations
+Everything is done!
+Rinse and repeat as more sessions come in.
