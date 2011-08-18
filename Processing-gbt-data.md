@@ -72,7 +72,22 @@ default_guppi_input_root = "/data1/tvoytek/AGBT10B_036/"
 
 * "sources" - The name of the scan along with which scan pertains to them.  
   It is useful to cd into "guppi_dir" if you are not already in there.
-  The name of the source is found in between "guppi_session" and the scan number. Make sure the name matches. For some reason "3C48" has a capital C and "3c67" has a lowercase c.
+  The name of the source is found in between "guppi_session" and the scan number. Make sure the name matches. For some reason "3C48" has a capital C and "3c67" has a lowercase c.  
+  The numbers that come after are the first scan in a set of scans.  
+  For onoff scans, they are 2 scans long and 2 of them are done at once. This gives you 2 numbers to put in for the 00_.. scan and another 2 numbers to put in for the 03_.. scan. 
+  The wigglez1hr stepping are 10 scans long per script. To write a lot of numbers at once it useful to use 'range':
+
+```bash
+# first = The first wiggleZ stepping scan.
+# last = The last wiggleZ stepping scan.
+("wigglez1hr_centre", range(first, last, 10))
+# If you do a separate 03_ or 05_ scan in between stepping scans, do:
+# before_break = The last wiggleZ stepping scan before the 03_/05_ scan.
+# after_break The first wiggleZ stepping scan after the 03_/05_ scan.
+("wigglez1hr_centre", range(first, before_break, 10) + range(after_break, last, 10))
+```
+
+
 
   {
   "number" : 74,
