@@ -107,4 +107,11 @@ du -h
 # Else, ask for a disk change.
 ```
 
+To back up a session, in the data_log.ini file at the line that says:
+
+```bash
+sessions_to_archive = (80, 81, 83, 84, 85, 86, 87, 88, 89)
+```
+
+Add the session number to it. For every new disk, make a new tuple.
 
