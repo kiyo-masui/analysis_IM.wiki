@@ -144,7 +144,7 @@ All of the converted files are stored in Kiyo's directory. The files and their c
 cd /mnt/raid-project/gmrt/kiyo/wiggleZ/quality/
 rsync -avP -essh xxxxx@ssh.gb.nrao.edu:/home/scratch/kmasui/quality/* .
 cd /mnt/raid-project/gmrt/kiyo/wiggleZ/guppi_data/
-rsync -avP -essh @ssh.gb.nrao.edu:/home/scratch/kmasui/converted_fits/* .
+rsync -avP -essh xxxxx@ssh.gb.nrao.edu:/home/scratch/kmasui/converted_fits/* .
 # Where 'xxxxx' is your GBT username.
 # Transferring the pdfs is really fast while gettign the converted files
 # over takes a while because of their size.
