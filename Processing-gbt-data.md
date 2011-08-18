@@ -123,7 +123,7 @@ You are now ready to run the backing up / converting program.
 cd analysis_IM/ # or where ever you have the repository.
 # Run the file.
 python scripts/psrfits_to_sdfits.py auto ~kmasui/GBT10B_036/data_log.ini &
-# Note: First the sessions are backed up, THEN they get converted.
+# Note: First the sessions are backed up, and converted at the same time (multiprocessing).
 # To see how the backing up to disk is going, do:
 cat conversion.sync
 # You can also keep checking on euclid if you want.
