@@ -3,7 +3,7 @@ This page is to tell you how to back up telescope data, convert it to .fits file
   
   
 ## Signing In  
-The work is almost all done on 'beef' one of the computers at GBT.  
+The work is almost all done on 'beef', one of the computers at GBT.  
 To get onto beef, open a terminal and type in:  
 
 ```bash
