@@ -71,7 +71,7 @@ default_guppi_input_root = "/data1/tvoytek/AGBT10B_036/"
   Note that this may have more than one value for the exact same reason as 'guppi_dir'.  
 
 * "sources" - The name of the scan along with which scan pertains to them.  
-  It is useful to cd into 'guppi_dir' if you are not already in there.
+  It is useful to cd into 'guppi_dir' if you are not already in there.  
   Note that the 05 pulsar scans do not get put into this since they do not get converted.  
   The name of the source is found in between 'guppi_session' and the scan number. Make sure the name matches. For some reason '3C48' has a capital C and '3c67' has a lowercase c.  
   The numbers that come after are the first scan in a set of scans.  
