@@ -74,7 +74,7 @@ default_guppi_input_root = "/data1/tvoytek/AGBT10B_036/"
   It is useful to cd into 'guppi_dir' if you are not already in there.
   The name of the source is found in between 'guppi_session' and the scan number. Make sure the name matches. For some reason '3C48' has a capital C and '3c67' has a lowercase c.  
   The numbers that come after are the first scan in a set of scans.  
-  For onoff scans, they are 2 scans long and 2 of them are done at once. This gives you 2 numbers to put in for the 00_ scan and another 2 numbers to put in for the 03_ scan. 
+  For onoff scans, they are 2 scans long and 2 of them are done at once. This gives you 2 numbers to put in for the 00 scan and another 2 numbers to put in for the 03 scan. 
   The wigglez1hr stepping are 10 scans long per script. To write a lot of numbers at once it useful to use 'range':
 
 ```bash
