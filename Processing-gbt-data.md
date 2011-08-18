@@ -103,7 +103,8 @@ df -h
 # That says it is 85% full with 272GB left.
 # To see how much space other sessions take up do:
 du -h
-# Use that to compare how big a session is and ONLY back it up if there is enough space. Else, ask for a disk change.
+# Use that to compare how big a session is and ONLY back it up if there is enough space.
+# Else, ask for a disk change.
 ```
 
 
