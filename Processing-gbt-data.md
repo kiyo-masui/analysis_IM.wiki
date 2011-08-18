@@ -89,7 +89,21 @@ default_guppi_input_root = "/data1/tvoytek/AGBT10B_036/"
 ```
 
 ### Backing Up The Files To Disk
-asdfasdfasdf  
-asdfasdfasdf
+First you must see how much space is left on disk.
+
+```bash
+# From beef:
+ssh euclid
+# Go to our mounted disk:
+cd /mnt/ehd1/scratch
+# See how much space we have:
+df -h
+# Look for the line that says:
+# '/dev/sdd1             1.8T  1.5T  272G  85% /mnt/ehd1'
+# That says it is 85% full with 272GB left.
+# To see how much space other sessions take up do:
+du -h
+# Use that to compare how big a session is and ONLY back it up if there is enough space. Else, ask for a disk change.
+```
 
 
