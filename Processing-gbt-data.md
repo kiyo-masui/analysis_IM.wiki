@@ -20,7 +20,7 @@ This is very simple. Copy what is in Liviu's '.bash_profile' and his 'config/lca
 Note: Liviu's home folder is called 'lcalin'.  
   
 ## Setup When Logging in Every Time  
-While you are working in 'beef', you must also be able to login to 'euclid'. If you have ever tried sshing into euclid, you have to put in your password each time you login to it. The program that backs up the data must be able to ssh into euclid WITHOUT a password. To do this, every time you login to beef, type in:  
+While you are working in 'beef' you must also be able to login to 'euclid'. If you have ever tried sshing into euclid, you have to put in your password each time you login to it. The program that backs up the data must be able to ssh into euclid WITHOUT a password. To do this, every time you login to beef, type in:  
 
 ```bash
 ssh-add ~/.ssh/id_rsa
