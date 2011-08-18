@@ -72,6 +72,7 @@ default_guppi_input_root = "/data1/tvoytek/AGBT10B_036/"
 
 * "sources" - The name of the scan along with which scan pertains to them.  
   It is useful to cd into 'guppi_dir' if you are not already in there.
+  Note that the 05 pulsar scans do not get put into this since they do not get converted.  
   The name of the source is found in between 'guppi_session' and the scan number. Make sure the name matches. For some reason '3C48' has a capital C and '3c67' has a lowercase c.  
   The numbers that come after are the first scan in a set of scans.  
   For onoff scans, they are 2 scans long and 2 of them are done at once. This gives you 2 numbers to put in for the 00 scan and another 2 numbers to put in for the 03 scan. 
@@ -88,16 +89,3 @@ default_guppi_input_root = "/data1/tvoytek/AGBT10B_036/"
 ```
 
 
-
-  {
-  "number" : 74,
-  "guppi_input_root" : "/data1/lcalin/AGBT10B_036/",
-  "guppi_dir" : ["20110609", "20110610"],
-  "guppi_session" : ["55721", "55722"],
-   "sources" : [
-              ("3C286", [6, 8, 210, 212]),
-              ("3C48", [570, 572]),
-              ("wigglez15hrst", range(10,209,8) + range(216,311,8)),
-              ("wigglez22hrst", range(314,569,8) + range(574,653,8))
-                          ]
-  },
