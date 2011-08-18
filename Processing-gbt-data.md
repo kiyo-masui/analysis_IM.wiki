@@ -47,7 +47,7 @@ archive_root = "xxxxx@euclid:/mnt/ehd1/scratch/"
 ```
 
 ### Adding New Sessions To The Conversions  
-To get new files to be processed, you must add the session as a dictionary to 'sessions'. Here, the different parameters will be explained.
+To get new files to be processed, you must add the session as a dictionary to 'sessions'. Here, the different parameters will be explained. The best way to understand this is to look at how the previous sessions are written in.
 
 * "number" - The session number.  
 
@@ -87,5 +87,9 @@ default_guppi_input_root = "/data1/tvoytek/AGBT10B_036/"
 # after_break The first wiggleZ stepping scan after the 03_/05_ scan.
 ("wigglez1hr_centre", range(first, before_break, 10) + range(after_break, last, 10))
 ```
+
+### Backing Up The Files To Disk
+asdfasdfasdf  
+asdfasdfasdf
 
 
