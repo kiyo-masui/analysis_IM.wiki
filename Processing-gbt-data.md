@@ -75,7 +75,7 @@ default_guppi_input_root = "/data1/tvoytek/AGBT10B_036/"
   Note that the 05 pulsar scans do not get put into this since they do not get converted.  
   The name of the source is found in between 'guppi_session' and the scan number. Make sure the name matches. For some reason '3C48' has a capital C and '3c67' has a lowercase c.  
   The numbers that come after are the first scan in a set of scans.  
-  For onoff scans, they are 2 scans long and 2 of them are done at once. This gives you 2 numbers to put in for the 00 scan and another 2 numbers to put in for the 03 scan. 
+  For onoff scans, they are 2 scans long and 2 of them are done at once. This gives you 2 numbers to put in for the 00 scan and another 2 numbers to put in for the 03 scan. Note that the 00 scan gives you the 'track' scan also (the first number) but you do not want to put this number in. 
   The wigglez1hr stepping are 10 scans long per script. To write a lot of numbers at once it useful to use 'range':
 
 ```bash
@@ -115,3 +115,15 @@ sessions_to_archive = (80, 81, 83, 84, 85, 86, 87, 88, 89)
 
 Add the session number to it. For every new disk, make a new tuple.
 
+## Running It
+You are now ready to run the backing up / converting program.
+
+```bash
+# From beef:
+cd analysis_IM/ # or where ever you have the repository.
+# Run the file.
+python scripts/psrfits_to_sdfits.py auto ~kmasui/GBT10B_036/data_log.ini &
+# Note: First the sessions are backed up, THEN they get converted.
+# To see how the backing up to disk is going, do:
+cat conversion.sync
+```
