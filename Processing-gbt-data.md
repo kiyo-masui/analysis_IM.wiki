@@ -35,7 +35,7 @@ In one terminal, ssh into beef, then:
 
 ```bash
 # The file that tells the program what to do and which files to work on.
-vim ~kmasui/GBT10B_036/data_log.ini
+vim ~kmasui/GBT11B_055/data_log.ini
 ```
 
 ### Getting Into Euclid  
@@ -52,12 +52,12 @@ To get new files to be processed, you must add the session as a dictionary to 's
 * "number" - The session number.  
 
 * "guppi_input_root" - The location that GBT has saved the session data.  
-  This will always be '/data1/xxxxx/AGBT10B_036/'. Where 'xxxxx' is your GBT username.  
+  This will always be '/data1/xxxxx/AGBT11B_055/'. Where 'xxxxx' is your GBT username.  
   Note that now that we are on 11B the data will get saved to 'AGBT11B_xxx/'.  
   Note that some sessions do not have this. At the beginning of the data_log file, there is a default input root:  
 
 ```bash
-default_guppi_input_root = "/data1/tvoytek/AGBT10B_036/"
+default_guppi_input_root = "/data1/tvoytek/AGBT11B_055/"
 ```
 
   Feel free to change this to one that is more relevant if needed.  
