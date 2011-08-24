@@ -126,7 +126,7 @@ To back up a session, in the data_log.ini file at the line that says:
 sessions_to_archive = (80, 81, 83, 84, 85, 86, 87, 88, 89)
 ```
 
-Add the session number to it. For every new disk, make a new tuple.
+Add the session number to it. For every new disk, make a new tuple, commenting out the previous ones (such that each tuple corresponds to a disk, the the currently mounted disk not commented).  If you are waiting a disk to be mounted, you can skip the backup (by commenting out all the backup lines) and do it at a later time.  The rest of the conversion will still run.
 
 ## Running It
 You are now ready to run the backing up / converting program.
