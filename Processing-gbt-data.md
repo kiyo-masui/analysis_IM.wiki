@@ -39,7 +39,7 @@ While you are working in 'beef' you must also be able to login to 'euclid'. If y
 ssh-add ~/.ssh/id_rsa
 ```
 
-Note that this has to only be put in once every beef session. If you have 5 beef terminals open, you only have to type this into the first one to be able to ssh into euclid from any other terminal.  
+Note that this has to only be put in once every beef session. If you have 5 beef terminals open, you only have to type this into the first one to be able to ssh into euclid from any other terminal (for at least 10 hours).
   
   
 ## The data_log.ini File 
