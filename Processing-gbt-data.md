@@ -16,8 +16,19 @@ ssh beef
 ## One-time Setup  
 For the code to work correctly, you need some things set up when you log in. Do not change the '.bashrc' file in your home folder, it is not actually there. Anything you want to change should be done in '.bash_profile'.
 
-This is very simple. Copy what is in Liviu's '.bash_profile' and his 'config/lcalinbashrc' into an equivalent location in your home folder. Note that his 'config/lcalinbashrc' and 'config/kiyobashrc' are the exact same, so choose which you want and you don't have to change it.  
-Note: Liviu's home folder is called 'lcalin'.  
+This is very simple. Copy what is in Kiyo's '.bash_profile' and his 'config/kiyobashrc' into an equivalent location in your home folder. 
+Note: Kiyo's home folder is called '~kmasui'.  
+
+If you don't want to copy the whole thing, make sure you get the beef specific parts and the ssh-agent passwordless login parts at the end.
+
+You will also need to generate a private/public rsa keypair for passwordless login.  If this isn't already set up, you can generate it using the following commands:
+
+```bash
+cd ~.ssh
+ssh-keygen # follow instructions
+cat id_rsa.pub >> authorized_keys
+chmod 600 authorized_keys
+```
 
 You will probably have to log out of beef and log back in to continue.
   
