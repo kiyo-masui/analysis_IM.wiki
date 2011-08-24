@@ -43,7 +43,7 @@ Note that this has to only be put in once every beef session. If you have 5 beef
   
   
 ## The data_log.ini File 
-This file keeps track of everything you want to do.  
+This file keeps track of everything you want to do.  If you ever need an example that has every conceivable can in it, take a look at the data_log.ini file from 10B_036 (`~kmasui/GBT10B_036/data_log.ini`). 
 In one terminal, ssh into beef, then:  
 
 ```bash
