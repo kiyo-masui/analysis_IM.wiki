@@ -65,7 +65,7 @@ To get new files to be processed, you must add the session as a dictionary to 's
 * "number" - The session number.  
 
 * "guppi_input_root" - The location that GBT has saved the session data.  
-  This will always be '/data1/xxxxx/AGBT11B_055/'. Where 'xxxxx' is your GBT username.  
+  This will always be '/data1/xxxxx/AGBT11B_055/'. Where 'xxxxx' is the GBT username of the observer for that session.  
   Note that now that we are on 11B the data will get saved to 'AGBT11B_xxx/'.  
   Note that some sessions do not have this. At the beginning of the data_log file, there is a default input root:  
 
