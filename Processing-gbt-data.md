@@ -7,11 +7,12 @@ The work is almost all done on 'beef', one of the computers at GBT.
 To get onto beef, open a terminal and type in:  
 
 ```bash
-ssh xxxxx@ssh.gb.nrao.edu  
+ssh -X xxxxx@ssh.gb.nrao.edu  
 # Where 'xxxxx' is your GBT username. Then:  
-ssh beef
-```  
-  
+ssh -X beef
+```
+
+The `-X` (or `-Y`) is necessary, since matplotlib expects a display to be available for the polt you will be making (even though the plots are saved not displayed).
   
 ## One-time Setup  
 For the code to work correctly, you need some things set up when you log in. Do not change the '.bashrc' file in your home folder, it is not actually there. Anything you want to change should be done in '.bash_profile'.
