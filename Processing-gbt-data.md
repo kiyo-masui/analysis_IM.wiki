@@ -149,6 +149,10 @@ cat conversion.err
 # Then just wait until it finishes.
 ```
 
+### Errors Happen
+
+Errors will inevitably occur.  Systems crash, files disappear or fail to be written to disk.  The pipeline is designed to pick up where you left off in the event of an error.  Without making any changes to the configuration file, simply run again.  This should work most of the time.  If the same error keeps coming back at the same place, then there will be some debugging to do.
+
 ## Getting the files to CITA
 All of the converted files are stored in Kiyo's directory. The files and their corresponding quality pdf will be rsynced over:
 
