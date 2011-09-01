@@ -15,9 +15,8 @@ ssh -X beef
 The `-X` (or `-Y`) is necessary, since matplotlib expects a display to be available for the polt you will be making (even though the plots are saved not displayed).
   
 ## One-time Setup  
-For the code to work correctly, you need some things set up when you log in. Do not change the '.bashrc' file in your home folder, it is not actually there. Anything you want to change should be done in '.bash_profile'.
-
-This is very simple. Copy what is in Kiyo's '.bash_profile' and his 'config/kiyobashrc' into an equivalent location in your home folder. 
+For the code to work correctly, you need some things set up when you log in. 
+This is very simple. Copy what is in Kiyo's '.bash_profile', '.bashrc' and 'config/kiyobashrc' into an equivalent location in your home folder. 
 Note: Kiyo's home folder is called '~kmasui'.  
 
 If you don't want to copy the whole thing, make sure you get the beef specific parts and the ssh-agent passwordless login parts at the end.
