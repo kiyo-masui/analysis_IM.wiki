@@ -12,7 +12,7 @@ ssh -X xxxxx@ssh.gb.nrao.edu
 ssh -X beef
 ```
 
-The `-X` (or `-Y`) is necessary, since matplotlib expects a display to be available for the polt you will be making (even though the plots are saved not displayed).
+The `-X` (or `-Y`) is necessary, since matplotlib expects a display to be available for the plots you will be making (even though the plots are saved not displayed).
   
 ## One-time Setup  
 For the code to work correctly, you need some things set up when you log in. 
