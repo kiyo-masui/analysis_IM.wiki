@@ -1,6 +1,5 @@
 # Dealing with GBT Data  
-This page is to tell you how to back up telescope data, convert it to .fits files, and get it onto CITA's computers.
-  
+This page is to tell you how to back up telescope data, convert it to .fits files, and get it onto CITA's computers. 
   
 ## Signing In  
 The work is almost all done on 'beef', one of the computers at GBT.  
@@ -13,7 +12,10 @@ ssh -X beef
 ```
 
 The `-X` (or `-Y`) is necessary, since matplotlib expects a display to be available for the plots you will be making (even though the plots are saved not displayed).
-  
+
+## Getting the software
+You will need a copy of the code on beef (master branch).  Follow the instructions found [[here|Setting-up-and-getting-started]].
+
 ## One-time Setup  
 For the code to work correctly, you need some things set up when you log in. 
 This is very simple. Copy what is in Kiyo's '.bash_profile', '.bashrc' and 'config/kiyobashrc' into an equivalent location in your home folder. 
