@@ -55,33 +55,7 @@ git checkout branch_name
 git push origin branch_name
 ```
 
-You can make as many branches as you'd like.  Here are some useful commands regarding branches:
-
-```bash
-# Show all the current branches
-git branch
-# Keep your local version of the main branch in sync (do this often)
-git checkout master # then
-git pull origin master
-# Merge changes in master into your own branch (do this often)
-git checkout branch_name # then
-git merge master
-# Synchronize your branch in the main repository, with your local version
-git checkout branch_name
-git push origin branch_name
-```
-
-Note that for git pull (push) you are pulling to (pushing from) the locally checked out branch, and that `origin master` and `origin branch_name` refers to that branch at the git hub repository.
-
-Only authorized people (Kiyo) are allowed to merge a working branch into the main (master) branch.  This is to reduce the number of catastrophic bugs that make their way into the production branch.  There are no permissions set, I'm just relying on everyone playing nice.  The following commands are verboden (Don't run them or anything similar):
-
-```bash
-# Pushing any code into the main branch at git hub
-git push origin master 
-# merging your branch into master locally, not forbidden, but not recommended.
-git checkout master # then
-git merge branch_name
-```
+You can make as many branches as you'd like.  
 
 ### Typical workflow
 
@@ -109,7 +83,9 @@ git push origin your_branch_name
 Other people will be making changes to their branches, and you can (and should) stay up to date so that the branches do not depart too widely. You want to merge their branch with yours.
 
 ```bash
-# first check out their branch as your local copy 
+# Show all the current branches
+git branch
+# check out their branch as your local copy 
 git checkout their_branch_name
 # now bring your local copy of their branch up to date with what's on github
 git pull origin their_branch_name
@@ -122,6 +98,37 @@ git merge their_branch_name
 git commit -a -m "message"
 # it is probably a good idea to push a working, merged version 
 git push origin your_branch_name
+```
+
+Users may have some number of branches for independent development, but there is one special branch called "master" which is "the real code". In addition to individual developer's branches, you can stay up to date with the main version through
+
+```bash
+# Keep your local version of the main branch in sync (do this often)
+git checkout master # then
+git pull origin master
+# Merge changes in master into your own branch (do this often)
+git checkout branch_name # then
+git merge master
+```
+
+At any point, you can push your branch to github using
+
+```bash
+# Synchronize your branch in the main repository, with your local version
+git checkout branch_name
+git push origin branch_name
+```
+
+Note that for git pull (push) you are pulling to (pushing from) the locally checked out branch, and that `origin master` and `origin branch_name` refers to that branch at the git hub repository.
+
+**Only authorized people (Kiyo) are allowed to merge a working branch into the main (master) branch.**  This is to reduce the number of catastrophic bugs that make their way into the production branch.  There are no permissions set, I'm just relying on everyone playing nice.  To be explicit, **do not**:
+
+```bash
+# Pushing any code into the main branch at git hub
+git push origin master 
+# merging your branch into master locally, not forbidden, but not recommended.
+git checkout master # then
+git merge branch_name
 ```
 
 ### Compile Aravind's rfi code (optional)
