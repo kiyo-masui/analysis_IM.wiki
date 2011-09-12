@@ -86,6 +86,7 @@ git merge branch_name
 ### Typical workflow
 
 In your branch, edit files and test the code. When you have made a set of changes that you like, you can commit those to your local copy. Steps: 1) get your local copy up to date with the your github branch, 2) inspect the changes you made, 3) commit your changes:
+
 ```bash
 # pull in any changes that someone else may have made to your branch since you last committed
 git pull origin branch_name
