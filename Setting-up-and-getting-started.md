@@ -2,7 +2,7 @@
 
 # Quick Start Guide
 
-### Dependancies
+### Dependencies
 Make sure you have all the dependencies listed below.  On the CITA machine chime, you can resolve all dependencies by pointing to my python libraries.  Type (for a bash shell, in csh 'export XXX=stuff' -> 'setenv XXX stuff'):
 
 ```bash
@@ -83,6 +83,46 @@ git checkout master # then
 git merge branch_name
 ```
 
+### Typical workflow
+
+In your branch, edit files and test the code. When you have made a set of changes that you like, you can commit those to your local copy. Steps: 1) get your local copy up to date with the your github branch, 2) inspect the changes you made, 3) commit your changes:
+```bash
+# pull in any changes that someone else may have made to your branch since you last committed
+git pull origin branch_name
+# where branch_name is the name of your branch
+# check to see which files you edited, and which are untracked by git
+git status
+# optionally review the changes that you made in this revision
+git difftool
+# indicate the files that you'd like to commit
+git add file1.py file2.dat file3.py
+# then commit them to your local copy (this does not touch anything publicly available on github yet
+git commit 
+```
+
+Once you have a set of commits that you are happy with, and would like to present on your branch on the github site, 
+```bash
+git push origin your_branch_name
+```
+
+Other people will be making changes to their branches, and you can (and should) stay up to date so that the branches do not depart too widely. You want to merge their branch with yours.
+
+```bash
+# first check out their branch as your local copy 
+git checkout their_branch_name
+# now bring your local copy of their branch up to date with what's on github
+git pull origin their_branch_name
+# now go back to your branch
+git checkout my_branch_name
+# and merge their most recent branch into yours 
+git merge their_branch_name
+# there may be conflicts marked by >>>>> and <<<<<; deal with differences in blocks
+# commit the newly-merged version of your branch
+git commit -a -m "message"
+# it is probably a good idea to push a working, merged version 
+git push origin your_branch_name
+```
+
 ### Compile Aravind's rfi code (optional)
 
 If you need the rfi flagger code:
@@ -134,7 +174,7 @@ python map/test_tools.py
 python pipeline/test_manager.py
 ```
 
-### Internal Dependancies
+### Internal Dependencies
 
 Note that for the paths to the different packages in the subdirectories to work
 out, the python interpreter should be invoked from the python_km directory. i.e.:
