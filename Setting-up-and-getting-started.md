@@ -131,27 +131,19 @@ git checkout master # then
 git merge branch_name
 ```
 
-### Compile Aravind's rfi code (optional)
-
-If you need the rfi flagger code:
-```bash
-cd analysis_IM/an
-swig -python rfi.i
-python setup.py build_ext --inplace
-```
-
 ### Environment Variables (optional):
 
 Environment variable are used in the input files so that the same input file
 can be used on different systems (and by different users) without changing the
 input file (pain in the ass if this input file is versioned!).  Currently I am
-using two environment variables which any user should set in their .bashrc or
+using three environment variables which any user should set in their .bashrc or
 .tcshrc.
 
-* $GBT10B_DATA - Points to raw GBT data. Must be readable but doesn't have to be
+* $GBT1_DATA - Points to raw GBT data. Must be readable but doesn't have to be
 writable.  On the CITA chime machine this can be found in '/mnt/raid-cita/tchang/wiggleZ/GBT10B_036/'
-* $GBT10B_OUT - Points to the directory where outputs and intermediate files are
+* $GBT1_OUT - Points to the directory where outputs and intermediate files are
 stored.  The programs will build subdirectories in this one.  Must be writable.
+* $GBT_KM - Kiyo's $GBT_OUT.  Has lots of data products and such in it.
 
 In addition your $PYTHONPATH variable MUST
 begin with a ':'.  The ':' is like adding a blank string
