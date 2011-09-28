@@ -171,11 +171,14 @@ out, the python interpreter should be invoked from the python_km directory. i.e.
 ```bash
 python core/test_data_block.py
 ```
+
 not :
+
 ```bash
 cd core
 python test_data_block.py
 ```
+
 This will make a difference for code that depends on code in a different
 directory.  The other option (if you prefer it... I don't) is to add the python_km directory to your $PYTHONPATH.
 
