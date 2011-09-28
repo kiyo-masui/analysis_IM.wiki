@@ -136,14 +136,15 @@ git merge branch_name
 Environment variable are used in the input files so that the same input file
 can be used on different systems (and by different users) without changing the
 input file (pain in the ass if this input file is versioned!).  Currently I am
-using three environment variables which any user should set in their .bashrc or
+using several environment variables which any user should set in their .bashrc or
 .tcshrc.
 
-* $GBT1_DATA - Points to raw GBT data. Must be readable but doesn't have to be
-writable.  On the CITA chime machine this can be found in '/mnt/raid-cita/tchang/wiggleZ/GBT10B_036/'
-* $GBT1_OUT - Points to the directory where outputs and intermediate files are
+* $RAID_PRO - raid-project/gmrt/ at CITA.  The mount point is unfortunately machine dependent (either /mnt/raid-project/gmrt/ or /cita/d/raid-project/gmrt/
+* $GBT_DATA - Points to raw GBT data. Must be readable but doesn't have to be
+writable.  On the CITA chime machine this can be found in $RAID_PRO"kiyo/data/guppi_data/"
+* $GBT_OUT - Points to the directory where outputs and intermediate files are
 stored.  The programs will build subdirectories in this one.  Must be writable.
-* $GBT_KM - Kiyo's $GBT_OUT.  Has lots of data products and such in it.
+* $GBT_KM - Kiyo's $GBT_OUT.  Has lots of data products and such in it.  Currently this is RAID_PRO"kiyo/gbt_out/"
 
 In addition your $PYTHONPATH variable MUST
 begin with a ':'.  The ':' is like adding a blank string
