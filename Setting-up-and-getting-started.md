@@ -160,7 +160,7 @@ cd analysis_IM/python_km
 python core/test_data_block.py
 python core/test_algebra.py
 python core/test_fitsGBT.py
-python pipeline/test_manager.py
+python pipeline/test_manager.py # currently broken... fixme.
 ```
 
 ### Internal Dependencies
