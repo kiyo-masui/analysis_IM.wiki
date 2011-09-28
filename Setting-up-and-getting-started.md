@@ -151,17 +151,6 @@ begin with a ':'.  The ':' is like adding a blank string
 to your python path and tells the interpreter that the current working
 directory is to be added to the path.
 
-### Generate Test Data
-
-To test that the code is working you need test data. The test data is to big to store in the repository.  There are a few ways to get this.  First, you can download the test data [[here|http://www.cita.utoronto.ca/~kiyo/gbt_figures/testfile_GBTfits.fits]].  Otherwise you can generate it.  Make sure that $GBT10B_DATA is set as above and that it has session 01 data in it.  Now type:
-
-```bash
-python core/make_test_GBT_fits_file.py
-```
-
-A file named testfile_GBTfits.fits should appear in the python_km directory.
-
-
 ### Making sure it all works
 
 To make sure it all works, try some of the unit tests:
@@ -171,7 +160,6 @@ cd analysis_IM/python_km
 python core/test_data_block.py
 python core/test_algebra.py
 python core/test_fitsGBT.py
-python map/test_tools.py
 python pipeline/test_manager.py
 ```
 
