@@ -182,6 +182,16 @@ python test_data_block.py
 This will make a difference for code that depends on code in a different
 directory.  The other option (if you prefer it... I don't) is to add the python_km directory to your $PYTHONPATH.
 
+### Common Problems
+
+Here are some trivial things that people often seem to get stuck on:
+
+Environment variables not being set: two common reasons your .bashrc isn't being run at login.  Firstly you may be using cshell instead of bash (`echo $SHELL` will tell you your shell).  New users at CITA seem to be given cshell or bash randomly with equal probability email requests@cita.utoronto.ca to fix this.  Secondly, on remote login, .profile and .bash_profile are run with priority over .bashrc.  If you have one of these files, add the following line to them: 
+
+```bash
+. .bashrc
+```
+
 
 # Navigation
 [[Pipeline Primer]] Contents
