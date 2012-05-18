@@ -131,7 +131,7 @@ git checkout master # then
 git merge branch_name
 ```
 
-### Environment Variables (optional):
+### Environment Variables (optional)
 
 Environment variable are used in the input files so that the same input file
 can be used on different systems (and by different users) without changing the
@@ -151,7 +151,7 @@ begin with a ':'.  The ':' is like adding a blank string
 to your python path and tells the interpreter that the current working
 directory is to be added to the path.
 
-### Compile map making code (Optional)
+### Compile map making code (optional)
 
 You will need to do this if you plan to ever make maps.  The code can only be compiled on cita host prawn (fixing this is on Kiyo's todo list).  From prawn do the following.
 
