@@ -153,12 +153,19 @@ directory is to be added to the path.
 
 ### Compile map making code (optional)
 
-You will need to do this if you plan to ever make maps.  The code can only be compiled on cita host prawn (fixing this is on Kiyo's todo list).  From prawn do the following.
+You will need to do this if you plan to ever make maps.
+
+The _cholesky module (part of the clean map maker) can only be compiled (or run) on CITA host prawn, which uses special libraries and GPUs to accelerate solving for the clean map. However this is only used for the larger map making operations so unless you need it don't worry about it too much for the short term.
+
+To compile the code you will need cython to be installed. It is included in the python module (the `module load python` above) on most CITA machines. 
 
 ```bash
+# You only need the following line to compile the _cholesky module on prawn.
 module load acmp-gpu # Put this in the prawn section of your bashrc.
+
 cd analysis_IM/map
 python setup.py build_ext --inplace
+# On machines other than prawn, compiling the _cholesky module will fail.  This is fine.
 ```
 
 ### Making sure it all works
