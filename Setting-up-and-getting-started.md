@@ -153,7 +153,7 @@ directory is to be added to the path.
 
 ### Making sure it all works
 
-To make sure it all works, try some of the unit tests:
+To make sure it all works, try some of the unit tests. These tests check that the code is working without actually doing any analysis or generating any output.
 
 ```bash
 cd analysis_IM/python_km
@@ -162,6 +162,13 @@ python core/test_algebra.py
 python core/test_fitsGBT.py
 python pipeline/test_manager.py # currently broken... fixme.
 ```
+
+To actually run some of the data through a (simplified) pipeline, try running the tutorial pipeline.
+
+```bash
+python pipeline/manager.py input/tutorial.py
+```
+
 
 ### Internal Dependencies
 
