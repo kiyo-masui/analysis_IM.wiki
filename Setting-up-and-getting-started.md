@@ -151,6 +151,16 @@ begin with a ':'.  The ':' is like adding a blank string
 to your python path and tells the interpreter that the current working
 directory is to be added to the path.
 
+### Compile map making code (Optional)
+
+You will need to do this if you plan to ever make maps.  The code can only be compiled on cita host prawn (fixing this is on Kiyo's todo list).  From prawn do the following.
+
+```bash
+module load acmp-gpu # Put this in the prawn section of your bashrc.
+cd analysis_IM/map
+python setup.py build_ext --inplace
+```
+
 ### Making sure it all works
 
 To make sure it all works, try some of the unit tests. These tests check that the code is working without actually doing any analysis or generating any output.
@@ -163,7 +173,7 @@ python core/test_fitsGBT.py
 python pipeline/test_manager.py # currently broken... fixme.
 ```
 
-To actually run some of the data through a (simplified) pipeline, try running the tutorial pipeline.
+To actually run some of the data through a (simplified) pipeline, try running the tutorial pipeline. Make sure you have the above environment variables set and have the map code compiled.
 
 ```bash
 python pipeline/manager.py input/tutorial.py
