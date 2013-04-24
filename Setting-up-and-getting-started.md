@@ -85,6 +85,9 @@ Other people will be making changes to their branches, and you can (and should) 
 ```bash
 # Show all the current branches
 git branch
+# Get someone else's branch for the first time.
+git fetch
+git checkout -t origin/their_branch_name
 # check out their branch as your local copy 
 git checkout their_branch_name
 # now bring your local copy of their branch up to date with what's on github
