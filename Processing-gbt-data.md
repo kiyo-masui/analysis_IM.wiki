@@ -54,7 +54,8 @@ vim ~kmasui/GBT11B_055/data_log.ini
 ```
 
 ### Getting Into Euclid  
-Make sure that the program signs into your account on euclid at this line:  
+Make sure that the program signs into your account on euclid at this line: 
+Disks may be mounted either on euclid or thales and can become unmounted, so check the disk location before running.
 
 ```bash
 archive_root = "xxxxx@euclid:/mnt/ehd1/scratch/"
@@ -67,8 +68,8 @@ To get new files to be processed, you must add the session as a dictionary to 's
 * "number" - The session number.  
 
 * "guppi_input_root" - The location that GBT has saved the session data.  
-  This will always be '/data1/xxxxx/AGBT11B_055/'. Where 'xxxxx' is the GBT username of the observer for that session.  
-  Note that now that we are on 11B the data will get saved to 'AGBT11B_xxx/'.  
+  This will always be '/dataY/xxxxx/AGBT11B_055/'. Where 'xxxxx' is the GBT username of the observer for that session and Y is either 1 or 2 (wherever the data is located).
+  Note that the last directory corresponds to the GBT Allocation (eg AGBT11B_055, AGBT13B_352).  
   Note that some sessions do not have this. At the beginning of the data_log file, there is a default input root:  
 
 ```bash
@@ -96,11 +97,11 @@ default_guppi_input_root = "/data1/tvoytek/AGBT11B_055/"
 ```bash
 # first = The first wiggleZ stepping scan.
 # last = The last wiggleZ stepping scan.
-("wigglez1hr_centre", range(first, last, 10))
+("wigglez1hr_centre", range(first, last, 1))
 # If you do a separate 03_ or 05_ scan in between stepping scans, do:
 # before_break = The last wiggleZ stepping scan before the 03_/05_ scan.
 # after_break The first wiggleZ stepping scan after the 03_/05_ scan.
-("wigglez1hr_centre", range(first, before_break, 10) + range(after_break, last, 10))
+("wigglez1hr_centre", range(first, before_break, 1) + range(after_break, last, 1))
 ```
 
 ### Backing Up The Files To Disk
@@ -137,7 +138,7 @@ You are now ready to run the backing up / converting program.
 # From beef:
 cd analysis_IM/ # or where ever you have the repository.
 # Run the file.
-python scripts/psrfits_to_sdfits.py auto ~kmasui/GBT11B_055/data_log.ini &
+/opt/local/bin/python scripts/psrfits_to_sdfits.py auto ~kmasui/GBT11B_055/data_log.ini &
 # Note: First the sessions are backed up, and converted at the same time (multiprocessing).
 # To see how the backing up to disk is going, do:
 cat conversion.sync
