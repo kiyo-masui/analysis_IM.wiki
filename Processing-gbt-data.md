@@ -200,11 +200,18 @@ ssh -X datamover1
 cd /scratch/p/pen/tvoytek/AGBT14B_339/
 module load extras
 screen
-rsync -aVP username@gw.cita.utoronto.ca/mnt/raid-project/gmrt/username/20140911/ 09_20140911/
+rsync -aVP username@gw.cita.utoronto.ca:/mnt/raid-project/gmrt/username/20140911/ 09_20140911/
 #will take several hours, so you can detach the screen with CTRL-A, CTRL-D and login later (with screen -r) to check if it's done.
 ```
 
+3. Delete intermediate data from euler and raid-project
 
+## Add to deletion list
+Once you are done running on beef, the raw data folders need to be deleted. You don't have permissions to delete these folders directly. Instead, add the folder locations to the file on beef:
+
+/users/tvoytek/beef_folders_ready_for_deletion.txt
+
+You should also ping Paul Demorest (pdemores@nrao.edu) and Sam Bates (sbates@nrao.edu) to let them know that you have folders ready for deletion. 
 
 ## Congratulations
 Everything is done!
