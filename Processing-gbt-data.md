@@ -170,6 +170,42 @@ rsync -avP -essh xxxxx@ssh.gb.nrao.edu:/home/scratch/kmasui/converted_fits/GBT11
 # over takes a while because of their size.
 ```
 
+
+## Transfering raw files to scinet
+Because of the limited space on beef, it is important to copy the data to mid-term storage quickly so that the raw data on beef can be deleted as soon as you finish running the above script on a given folder.
+
+We use euler to stage our data for mid-term storage before tranferring it to scinet. 
+
+To transfer the data to euler:
+```bash
+ssh -X euler
+cd /lustre/pulsar/scratch/AGBT14B_339/
+rsync -av -essh beef-10:/data2/tvoytek/AGBT14B_339/20140911/* ./20140911
+#change the path on beef to the appropriate folder (as well as the output folder).
+```
+
+Once the data is on euler, it can be transferred to scinet. However, because of the gateway restrictions on both the gbt machines and scinet there is a two stage transfer process.
+
+1. Transfer files to raid-project at CITA
+```bash
+#from euler
+rsync -avP /lustre/pulsar/scratch/AGBT14B_339/20140911/ username@gw.cita.utoronto.ca/mnt/raid-project/gmrt/username/20140911/
+#you will probably want to do this inside a screen and then detach as this can take several hours to a day for large folders. 
+```
+
+2. Transfer files from raid-project to scinet
+```bash
+ssh -X username@login.scinet.utoronto.ca
+ssh -X datamover1
+cd /scratch/p/pen/tvoytek/AGBT14B_339/
+module load extras
+screen
+rsync -aVP username@gw.cita.utoronto.ca/mnt/raid-project/gmrt/username/20140911/ 09_20140911/
+#will take several hours, so you can detach the screen with CTRL-A, CTRL-D and login later (with screen -r) to check if it's done.
+```
+
+
+
 ## Congratulations
 Everything is done!
 Rinse and repeat as more sessions come in.
