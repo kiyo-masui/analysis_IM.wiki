@@ -200,7 +200,7 @@ ssh -X datamover1
 cd /scratch/p/pen/tvoytek/AGBT14B_339/
 module load extras
 screen
-rsync -aVP username@gw.cita.utoronto.ca:/mnt/raid-project/gmrt/username/20140911/ 09_20140911/
+rsync -avP username@gw.cita.utoronto.ca:/mnt/raid-project/gmrt/username/20140911/ 09_20140911/
 #will take several hours, so you can detach the screen with CTRL-A, CTRL-D and login later (with screen -r) to check if it's done.
 ```
 
