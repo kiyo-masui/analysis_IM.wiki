@@ -207,14 +207,14 @@ rsync -vrltD -e  username@nuexport00.cita.utoronto.ca:/mnt/raid-project/gmrt/use
 
 3. Delete intermediate data from euler and raid-project
 
-## Add to deletion list
+Add to deletion list
 Once you are done running on beef, the raw data folders need to be deleted. You don't have permissions to delete these folders directly. Instead, add the folder locations to the file on beef:
 
 /users/tvoytek/beef_folders_ready_for_deletion.txt
 
 You should also ping Paul Demorest (pdemores@nrao.edu) and Sam Bates (sbates@nrao.edu) to let them know that you have folders ready for deletion. 
 
-## Delete euler data
+Delete euler data
 Once you have copied data to cita, you can also delete the intermediate folders you made on euler as well. This you can do yourself.
 
 ## Congratulations
