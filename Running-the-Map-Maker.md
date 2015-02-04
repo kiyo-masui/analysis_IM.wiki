@@ -4,17 +4,19 @@
 Prior to running the map maker, we need to get the time stream data ready for map making.
 
 ### First Run Map Maker
-The first part of this prep work is to rebin the data in time. This rebinning is done on the data prior to transferring it off the NRAO computers in order to make the data volume a bit more manageable.
+Typical time stream prep modules are:
 
-Next, the data is flagged for RFI (and has the cal-on - cal-off calibration step applied). This is done using the flag_data module.
+1. Rebin the data in time. This rebinning is done on the data prior to transferring it off the NRAO computers in order to make the data volume a bit more manageable.
 
-Next, the data is rebinned in frequency using the rebin module. Typical rebinning is 16 frequency bins combined to get a total number of frequencies = 256.
+2. Flag for RFI (and apply the cal-on - cal-off calibration). This is done using the flag_data module.
 
-Next, the flux calibration is applied using the flux_diff_gain_cal module. The data is now in (XX, XY, YX, YY) polarization, with both the cal-on and cal-off data present. 
+3. Rebin in frequency using the rebin module. Typical rebinning is 16 frequency bins combined to get a total number of frequencies = 256.
 
-Next, the data is rotated to intensity (I) or full stokes (I,Q,U,V) polarization using the rotate_pol module. During this step, we also take the average of the cal-on and cal-off data.
+4. Apply Flux calibration using the flux_diff_gain_cal module. The data is now in (XX, XY, YX, YY) polarization, with both the cal-on and cal-off data present. 
 
-If you are doing a special type of map (eg higher/lower frequency resolution), you can also run additional rebinning in time or frequency, or run the band_split/band_stop modules (which change the frequencies being used in the map making). 
+5. Rotate to intensity (I) or full stokes (I,Q,U,V) polarization using the rotate_pol module. During this step, we also take the average of the cal-on and cal-off data.
+
+6. Optional. If you are doing a special type of map (eg higher/lower frequency resolution), you can also run additional rebinning in time or frequency, or run the band_split/band_stop modules (which change the frequencies being used in the map making). 
 
 ### Between First and Sub Map Run Map Maker
 
