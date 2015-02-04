@@ -31,7 +31,7 @@ There are two parts of the map-maker: dirty_map and clean_map
 
 Dirty map is always run first, and also calculates the noise inverse for the map. The dirty map parameters are listed below, along with some typical values for them.
 
-'''
+'''bash
 dm_input_root = '' #Output path for the last pre map making stage, usually the rotation to I,Q,U,V polarization. 
 dm_file_middles = file_middles #List of the file names for all the time stream data files to use in the map maker.
 dm_input_end = '.fits'
@@ -54,7 +54,7 @@ dm_interpolation = 'cubic' #Can be adjusted if you want a different interpolatio
 
 After running the dirty_map, you move on to run the clean_map. There aren't as many parameters to worry about for the clean_map module, and they are defined below.
 
-'''
+'''bash
 cm_input_root = dm_output_root #Need to know where to find the dirty_map and noise_inv files
 cm_output_root = cm_input_root #Usually write the clean map in the same directory as the dirty map
 cm_polarizations = ('I','Q','U','V') #Works the same as with the dirty map polarizations
