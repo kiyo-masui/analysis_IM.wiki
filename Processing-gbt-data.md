@@ -176,24 +176,25 @@ Because of the limited space on beef, it is important to copy the data to mid-te
 
 We use euler to stage our data for mid-term storage before tranferring it to scinet. 
 
-To transfer the data to euler:
+To transfer the data to euler or euclid:
 ```bash
-ssh -X euler
+ssh -X euclid
 cd /lustre/pulsar/scratch/AGBT14B_339/
-rsync -av -essh beef-10:/data2/tvoytek/AGBT14B_339/20140911/* ./20140911
+rsync -avP -essh beef-10:/data2/tvoytek/AGBT14B_339/20140911/* ./20140911
 #change the path on beef to the appropriate folder (as well as the output folder).
 ```
 
-Once the data is on euler, it can be transferred to scinet. However, because of the gateway restrictions on both the gbt machines and scinet there is a two stage transfer process.
+Once the data is on euler/euclid, it can be transferred to scinet. However, because of the gateway restrictions on both the gbt machines and scinet there is a two stage transfer process.
 
-1. Transfer files to raid-project at CITA
+Step 1: Transfer files to raid-project at CITA 
 ```bash
-#from euler
-rsync -avP /lustre/pulsar/scratch/AGBT14B_339/20140911/ username@gw.cita.utoronto.ca/mnt/raid-project/gmrt/username/20140911/
+#from euclid
+screen
+rsync -avP -essh /lustre/pulsar/scratch/AGBT14B_339/20140911/ username@gw.cita.utoronto.ca:/mnt/raid-project/gmrt/username/20140911/
 #you will probably want to do this inside a screen and then detach as this can take several hours to a day for large folders. 
 ```
 
-2. Transfer files from raid-project to scinet
+Step 2: Transfer files from raid-project to scinet
 ```bash
 ssh -X username@login.scinet.utoronto.ca
 ssh -X datamover1
@@ -205,17 +206,20 @@ rsync -vrltD -e  username@nuexport00.cita.utoronto.ca:/mnt/raid-project/gmrt/use
 #will take several hours, so you can detach the screen with CTRL-A, CTRL-D and login later (with screen -r) to check if it's done.
 ```
 
-3. Delete intermediate data from euler and raid-project
+Step 3: Delete intermediate data from euler/euclid and raid-project
 
-Add to deletion list
+Step 3a: Add to beef deletion list
 Once you are done running on beef, the raw data folders need to be deleted. You don't have permissions to delete these folders directly. Instead, add the folder locations to the file on beef:
 
 /users/tvoytek/beef_folders_ready_for_deletion.txt
 
 You should also ping Paul Demorest (pdemores@nrao.edu) and Sam Bates (sbates@nrao.edu) to let them know that you have folders ready for deletion. 
 
-Delete euler data
-Once you have copied data to cita, you can also delete the intermediate folders you made on euler as well. This you can do yourself.
+Step 3b: Delete euler/euclid data
+Once you have copied data to cita, you can also delete the intermediate folders you made on euler/euclid as well. This you can do yourself.
+
+Step 3c: Delete cita raid-project data
+Once you have copied data to scinet you can also delete the intermediate folder(s) you made on raid-project as well. This you can do yourself. 
 
 ## Congratulations
 Everything is done!
