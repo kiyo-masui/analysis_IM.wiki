@@ -46,11 +46,14 @@ Note that this has to only be put in once every beef session. If you have 5 beef
   
 ## The data_log.ini File 
 This file keeps track of everything you want to do.  If you ever need an example that has every conceivable case in it, take a look at the data_log.ini file from 10B_036 (`~kmasui/GBT10B_036/data_log.ini`). 
+
+For the AGBT14B_339 project, the file is stored in '~tvoytek/14B_339/data_log.ini'. 
 In one terminal, ssh into beef, then:  
 
 ```bash
 # The file that tells the program what to do and which files to work on.
-vim ~kmasui/GBT11B_055/data_log.ini
+#vim ~kmasui/GBT11B_055/data_log.ini #old version
+vim ~tvoytek/14B_339/data_log.ini #latest version
 ```
 
 ### Getting Into Euclid  
@@ -68,40 +71,40 @@ To get new files to be processed, you must add the session as a dictionary to 's
 * "number" - The session number.  
 
 * "guppi_input_root" - The location that GBT has saved the session data.  
-  This will always be '/dataY/xxxxx/AGBT11B_055/'. Where 'xxxxx' is the GBT username of the observer for that session and Y is either 1 or 2 (wherever the data is located).
-  Note that the last directory corresponds to the GBT Allocation (eg AGBT11B_055, AGBT13B_352).  
+  This will always be '/dataY/xxxxx/AGBT###_###/'. Where 'xxxxx' is the GBT username of the observer for that session, Y is either 1 or 2 (wherever the data is located), and ###_### is the project number (eg 11B_055) 
   Note that some sessions do not have this. At the beginning of the data_log file, there is a default input root:  
 
 ```bash
-default_guppi_input_root = "/data1/tvoytek/AGBT11B_055/"
+default_guppi_input_root = "/data1/tvoytek/AGBT11B_055/" # This is an example, check the particular data_log.ini file for the current default root. 
 ```
 
-  Feel free to change this to one that is more relevant if needed.  
+  Feel free to change the default to one that is more relevant if needed.  
 
 * "guppi_dir" - The session date.  
   This is one of the sub-folders in 'guppi_input_root'. The session number is not written here so make sure you match up the proper date with the session number.  
   If the session all occurred in one day, this parameter will have only one value.  
-  If the session ran into the next day (according to UTC time), there will be 2 folders with data with one session. This parameter will then be a list of 2 values.  
+  If the session ran into the next day (according to UTC time), there will be 2 folders with data with one session. This parameter will then be a list of 2 values.  (eg ['date1','date2'] instead of 'date1')
 
 * "guppi_session" - A number that gets added to the name of the scans. This can ONLY be found by going on beef and cd-ing into the above directory.  
-  Note that this may have more than one value for the exact same reason as 'guppi_dir'.  
+  Note that this may have more than one value for the exact same reason as 'guppi_dir' and you can have a multi-parameter list by using ['sess1','sess2'] instead of 'sess1'
 
 * "sources" - The name of the scan along with which scan pertains to them.  
   It is useful to cd into 'guppi_dir' if you are not already in there.  
   Note that the 05 pulsar scans do not get put into this since they do not get converted.  
-  The name of the source is found in between 'guppi_session' and the scan number. Make sure the name matches. For some reason '3C48' has a capital C and '3c67' has a lowercase c.  
-  The numbers that come after are the first scan in a set of scans.  
+  The name of the source is found in between 'guppi_session' and the scan number. Make sure the name matches. 
+  Sometimes the quasars are listed as '3CXXX' and sometimes they are listed as '3cXXX'. 
+  The numbers that come after are the scan numbers. 
   For onoff scans, they are 2 scans long and 2 of them are done at once. This gives you 2 numbers to put in for the 00 scan and another 2 numbers to put in for the 03 scan. Note that the 00 scan gives you the 'track' scan also (the first number) but you do not want to put this number in. 
-  The wigglez1hr stepping are 10 scans long per script. To write a lot of numbers at once it useful to use 'range':
+  The wigglez1hr stepping are 1 scans long per script. To write a lot of numbers at once it useful to use 'range':
 
 ```bash
 # first = The first wiggleZ stepping scan.
-# last = The last wiggleZ stepping scan.
-("wigglez1hr_centre", range(first, last, 1))
+# last = The last wiggleZ stepping scan + 1
+("wigglez1hr_centre", range(first, last))
 # If you do a separate 03_ or 05_ scan in between stepping scans, do:
-# before_break = The last wiggleZ stepping scan before the 03_/05_ scan.
+# before_break = The last wiggleZ stepping scan before the 03_/05_ scan + 1
 # after_break The first wiggleZ stepping scan after the 03_/05_ scan.
-("wigglez1hr_centre", range(first, before_break, 1) + range(after_break, last, 1))
+("wigglez1hr_centre", range(first, before_break) + range(after_break, last))
 ```
 
 ### Backing Up The Files To Disk
@@ -138,7 +141,7 @@ You are now ready to run the backing up / converting program.
 # From beef:
 cd analysis_IM/ # or where ever you have the repository.
 # Run the file.
-/opt/local/bin/python scripts/psrfits_to_sdfits.py auto ~kmasui/GBT11B_055/data_log.ini &
+/opt/local/bin/python scripts/psrfits_to_sdfits.py auto ~tvoytek/14B_339/data_log.ini &
 # Note: First the sessions are backed up, and converted at the same time (multiprocessing).
 # To see how the backing up to disk is going, do:
 cat conversion.sync
@@ -155,17 +158,19 @@ cat conversion.err
 
 Errors will inevitably occur.  Systems crash, files disappear or fail to be written to disk.  The pipeline is designed to pick up where you left off in the event of an error.  Without making any changes to the configuration file, simply run again.  This should work most of the time.  If the same error keeps coming back at the same place, then there will be some debugging to do.
 
+Note that the pdf making process seems to be more prone to causing problems. If you are having trouble finding a solution you can skip making the pdfs by commenting out each of the sources after the code tries to make pdfs for that source and crashes. 
+
 ## Getting the files to CITA
 All of the converted files are stored in Kiyo's directory. The files and their corresponding quality pdf will be rsynced over:
 
 ```bash
 # On a terminal that has access to raid-project:
 # Go to the appropriate folder and sync the data.
-cd /mnt/raid-project/gmrt/kiyo/data/guppi_quality/GBT11B_055
-rsync -avP -essh xxxxx@ssh.gb.nrao.edu:/home/scratch/kmasui/quality/GBT11B_055/* .
-cd /mnt/raid-project/gmrt/kiyo/data/guppi_data/GBT11B_055
-rsync -avP -essh xxxxx@ssh.gb.nrao.edu:/home/scratch/kmasui/converted_fits/GBT11B_055/* .
-# Where 'xxxxx' is your GBT username.
+cd /mnt/raid-project/gmrt/kiyo/data/guppi_quality/GBT###_###
+rsync -avP -essh xxxxx@ssh.gb.nrao.edu:/home/scratch/kmasui/quality/GBT###_###/* .
+cd /mnt/raid-project/gmrt/kiyo/data/guppi_data/GBT###_###
+rsync -avP -essh xxxxx@ssh.gb.nrao.edu:/home/scratch/kmasui/converted_fits/GBT###_###/* .
+# Where 'xxxxx' is your GBT username and ###_### is the current project number
 # Transferring the pdfs is really fast while getting the converted files
 # over takes a while because of their size.
 ```
@@ -176,17 +181,17 @@ Because of the limited space on beef, it is important to copy the data to mid-te
 
 We use euler to stage our data for mid-term storage before tranferring it to scinet. 
 
-To transfer the data to euler or euclid:
+Step 1: Transfer the data to euler or euclid:
 ```bash
 ssh -X euclid
 cd /lustre/pulsar/scratch/AGBT14B_339/
 rsync -avP -essh beef-10:/data2/tvoytek/AGBT14B_339/20140911/* ./20140911
-#change the path on beef to the appropriate folder (as well as the output folder).
+#change the path on beef to the appropriate folder for a given session (as well as the output folder). 
 ```
 
-Once the data is on euler/euclid, it can be transferred to scinet. However, because of the gateway restrictions on both the gbt machines and scinet there is a two stage transfer process.
+Once the data is on euler/euclid, it can be transferred to scinet. However, because of the gateway restrictions on both the gbt machines and scinet there is a multi-stage transfer process.
 
-Step 1: Transfer files to raid-project at CITA 
+Step 2: Transfer files to raid-project at CITA 
 ```bash
 #from euclid
 screen
@@ -194,7 +199,7 @@ rsync -avP -essh /lustre/pulsar/scratch/AGBT14B_339/20140911/ username@gw.cita.u
 #you will probably want to do this inside a screen and then detach as this can take several hours to a day for large folders. 
 ```
 
-Step 2: Transfer files from raid-project to scinet
+Step 3: Transfer files from raid-project to scinet
 ```bash
 ssh -X username@login.scinet.utoronto.ca
 ssh -X datamover1
@@ -204,21 +209,22 @@ screen
 ssh -V
 rsync -vrltD -e  username@nuexport00.cita.utoronto.ca:/mnt/raid-project/gmrt/username/20140911/ 09_20140911/
 #will take several hours, so you can detach the screen with CTRL-A, CTRL-D and login later (with screen -r) to check if it's done.
+#Note that the folder name changed as we added the session number to the folder name. 
 ```
 
-Step 3: Delete intermediate data from euler/euclid and raid-project
+Step 4: Delete intermediate data from euler/euclid and raid-project and mark beef data for deletion. 
 
-Step 3a: Add to beef deletion list
+Step 4a: Add to beef deletion list
 Once you are done running on beef, the raw data folders need to be deleted. You don't have permissions to delete these folders directly. Instead, add the folder locations to the file on beef:
 
 /users/tvoytek/beef_folders_ready_for_deletion.txt
 
 You should also ping Paul Demorest (pdemores@nrao.edu) and Sam Bates (sbates@nrao.edu) to let them know that you have folders ready for deletion. 
 
-Step 3b: Delete euler/euclid data
+Step 4b: Delete euler/euclid data
 Once you have copied data to cita, you can also delete the intermediate folders you made on euler/euclid as well. This you can do yourself.
 
-Step 3c: Delete cita raid-project data
+Step 4c: Delete cita raid-project data
 Once you have copied data to scinet you can also delete the intermediate folder(s) you made on raid-project as well. This you can do yourself. 
 
 ## Congratulations
