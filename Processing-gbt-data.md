@@ -203,7 +203,7 @@ Step 3: Transfer files from raid-project to scinet
 ```bash
 ssh -X username@login.scinet.utoronto.ca
 ssh -X datamover1
-cd /scratch/p/pen/tvoytek/AGBT14B_339/
+cd /scratch/p/pen/tvoytek/raw_gbt_data/AGBT14B_339/
 module load extras
 screen
 ssh -V
