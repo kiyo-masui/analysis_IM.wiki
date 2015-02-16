@@ -160,16 +160,16 @@ Errors will inevitably occur.  Systems crash, files disappear or fail to be writ
 
 Note that the pdf making process seems to be more prone to causing problems. If you are having trouble finding a solution you can skip making the pdfs by commenting out each of the sources after the code tries to make pdfs for that source and crashes. 
 
-## Getting the files to CITA
+## Getting the processed files to CITA
 All of the converted files are stored in Kiyo's directory. The files and their corresponding quality pdf will be rsynced over:
 
 ```bash
 # On a terminal that has access to raid-project:
 # Go to the appropriate folder and sync the data.
 cd /mnt/raid-project/gmrt/kiyo/data/guppi_quality/GBT###_###
-rsync -avP -essh xxxxx@ssh.gb.nrao.edu:/home/scratch/kmasui/quality/GBT###_###/* .
+rsync -avP -essh xxxxx@ssh.gb.nrao.edu:/home/scratch/tvoytek/quality/GBT###_###/* .
 cd /mnt/raid-project/gmrt/kiyo/data/guppi_data/GBT###_###
-rsync -avP -essh xxxxx@ssh.gb.nrao.edu:/home/scratch/kmasui/converted_fits/GBT###_###/* .
+rsync -avP -essh xxxxx@ssh.gb.nrao.edu:/home/scratch/tvoytek/converted_fits/GBT###_###/* .
 # Where 'xxxxx' is your GBT username and ###_### is the current project number
 # Transferring the pdfs is really fast while getting the converted files
 # over takes a while because of their size.
