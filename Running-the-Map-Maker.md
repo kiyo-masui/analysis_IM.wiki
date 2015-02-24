@@ -64,6 +64,36 @@ cm_save_noise_diag = True #This saves the noise_diagonal in the same directory a
 
 ## Running the Map Maker
 
+To run the mapmaker you first have to choose the machine on which you are going to run. The map maker has fairly high computing needs when run without parallelizing. I've only successfully run in that mode on prawn or the tpb high memory nodes, which takes up over 50% of the system memory. 
+
+I only recommend using those machines if you are running severely truncated maps (either in spatial or frequency resolution). 
+
+For the regular map-maker, you will need to set up a .pipe file. There are numerous examples to be found in the individual input directories in analysis_IM. The .pipe file sets all the parameters listed above and then tells the system to run the map maker. 
+
+A  .pipe file will look something like the example below:
+```
+import os
+from core import dir_data
+import scipy as sp
+
+#Code using dir_data to get the file middles:
+file_middles = tuple(dir_data.get_data_files(range(01,19),field='11hr',project='GBT12A_418',type='ralongmap'))
+
+#code defining directories if needed for the parameters.
+
+#Set maximum number of processes to use 
+pipe_processes = 1 # can push up to 6 for prawn or 10 for the tpb nodes
+
+pipe_modules = []
+from map import dirty_map
+pipe_modules.append(dirty_map.DirtyMapMaker)
+
+from map import clean_map
+pipe_modules.append(clean_map.CleanMapMaker)
+
+#Set map parameters as described above
+```
+
 ## Parallel Map Making
 
 ## Sunnyvale Queue-ing 
