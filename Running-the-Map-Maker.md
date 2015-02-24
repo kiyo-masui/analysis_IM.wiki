@@ -70,7 +70,7 @@ I only recommend using those machines if you are running severely truncated maps
 
 For the regular map-maker, you will need to set up a .pipe file. There are numerous examples to be found in the individual input directories in analysis_IM. The .pipe file sets all the parameters listed above and then tells the system to run the map maker. 
 
-A  .pipe file will look something like the example below:
+The .pipe file will look something like the example below:
 ```
 import os
 from core import dir_data
@@ -94,8 +94,71 @@ pipe_modules.append(clean_map.CleanMapMaker)
 #Set map parameters as described above
 ```
 
+To run the mapmaker in-line you type from the analysis_IM directory:
+```
+python pipeline/manager.py input/user/filename.pipe 
+```
+
+It is generally best if you're using the cita computers to nice your python command. 
+
 ## Parallel Map Making
+Running the parallel map maker is similar to running the regular map maker, but now you have to submit the job to a queue. 
+
+For the parallel dirty map maker you cannot use a .pipe file, but have to use a .ini file. The file will look similar to the .pipe file but doesn't include the lines about the pipe modules. You can just take your .pipe file and remove the following lines:
+
+```
+#Set maximum number of processes to use 
+pipe_processes = 1 # can push up to 6 for prawn or 10 for the tpb nodes
+
+pipe_modules = []
+from map import dirty_map
+pipe_modules.append(dirty_map.DirtyMapMaker)
+
+```
+
+For the parallel clean map maker you still use the .pipe file but you have to change the module that runs, which becomes:
+
+```
+from map import parallel_clean_map
+pipe_modules.append(parallel_clean_map.CleanMapMaker)
+```
+
+Then you write a .qsub file to run the command. 
 
 ## Sunnyvale Queue-ing 
+
+For sunnyvale, the .qsub file that I use for the dirty map looks like this:
+
+```
+#!/bin/csh
+##PBS-l nodes=1:ppn=8
+#PBS-l nodes=128:ppn=8
+##PBS -q greenq
+#PBS -q workq
+#PBS -r n
+#PBS -l walltime=48:00:00
+#PBS -N dirty_map_parallel
+
+cd /mnt/raid-project/gmrt/tcv/analysis_IM/
+          mpirun -np 128 -npernode 1 python map/parallel_dirty_map.py input/tcv/mm_test.ini 1
+
+```
+
+and the .qsub file that I use for the clean map looks like this:
+
+```
+#!/bin/csh
+##PBS-l nodes=1:ppn=8
+#PBS-l nodes=16:ppn=8
+#PBS -q workq
+#PBS -r n
+#PBS -l walltime=40:00:00
+#PBS -N clean_map_parallel
+
+cd /mnt/raid-project/gmrt/tcv/analysis_IM/
+          mpirun -np 16 -npernode 1 python pipeline/manager.py input/tcv/pointcorr_mapmaker.pipe 1
+```
+
+Note that running the parallel dirty mapper on sunnyvale takes up ~ 60% of the nodes because we're limiting the number of processes per node to 1. 
 
 ## Scinet Queue-ing
