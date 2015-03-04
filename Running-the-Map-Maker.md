@@ -163,9 +163,10 @@ Note that running the parallel dirty mapper on sunnyvale takes up ~ 60% of the n
 
 ## Scinet Queue-ing
 
-For general information on scinet, see their wiki page, https://support.scinet.utoronto.ca/wiki/index.php/SciNet_User_Support_Library .  The SciNet User Tutorial pdf available here is very helpful.  Note that large data transfers, which will probably be your first step before you can make maps, should be done on datamover1 or datamover2 server.
+For general information on scinet, see their wiki page, https://support.scinet.utoronto.ca/wiki/index.php/SciNet_User_Support_Library .  The SciNet User Tutorial pdf available here is very helpful.  Note that large data transfers, which will probably be your first step before you can make maps, should be done on the datamover1 or datamover2 server.
 
 Scinet login server: login.scinet.utoronto.ca
+
 From there, I log onto one of the gpc servers, gpc01-gpc04 to run code or to a datamover1 or 2 to copy data from a remote server.  
 
 Work on scinet should be done on /scratch, since we don't have project storage yet.  I do my work and store my maps in /scratch/p/pen/andersoc/.  The data on scratch is deleted every 3 months unless it is touched (they send warning emails before this happens).  Before this happens, you can just touch all files in your directory, using the command: find . -exec touch {} \;
