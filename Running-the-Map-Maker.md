@@ -162,3 +162,37 @@ cd /mnt/raid-project/gmrt/tcv/analysis_IM/
 Note that running the parallel dirty mapper on sunnyvale takes up ~ 60% of the nodes because we're limiting the number of processes per node to 1. 
 
 ## Scinet Queue-ing
+
+For general information on scinet, see their wiki page, https://support.scinet.utoronto.ca/wiki/index.php/SciNet_User_Support_Library .  The SciNet User Tutorial pdf available here is very helpful.  Note that large data transfers, which will probably be your first step before you can make maps, should be done on datamover1 or datamover2 server.
+
+Scinet login server: login.scinet.utoronto.ca
+From there, I log onto one of the gpc servers, gpc01-gpc04 to run code or to a datamover1 or 2 to copy data from a remote server.  
+
+Work on scinet should be done on /scratch, since we don't have project storage yet.  I do my work and store my maps in /scratch/p/pen/andersoc/.  The data on scratch is deleted every 3 months unless it is touched (they send warning emails before this happens).  Before this happens, you can just touch all files in your directory, using the command: find . -exec touch {} \;
+
+I have always worked on the GPC, which has several thousand nodes with 8 cores each.  There are also 84 32GB nodes and 72 64GB nodes.  
+
+Submitting jobs is similar to sunnyvale.  You log onto one of the gpc nodes, make your job script, EXAMPLE_SCRIPT.  From that directory, you submit the script with the command qsub EXAMPLE_SCRIPT .
+
+Here is an example of a working job script I made (which uses the 32GB nodes).  The modules I load here are ones that I found work for our code.
+
+```
+
+#!/bin/bash
+#PBS -l nodes=64:m32g:ppn=8
+#PBS -l walltime=1:05:00
+cd $PBS_O_WORKDIR
+cd parkes_analysis_IM
+export PYTHONPATH=$PYTHONPATH::/scratch/p/pen/andersoc/workcopy/parkes_analysis_IM/
+module load intel/13.1.1
+module load gcc/4.8.1
+module load python/2.7.5
+module load openmpi/gcc/1.6.4
+module load hdf5
+mpirun -np 64 -npernode 1 python map/parallel_dirty_map.py input/cja/32gb_beam_ini/dirty1YYra33.ini 16
+
+```
+
+Check the status of your job using: showq -u username .  
+
+
